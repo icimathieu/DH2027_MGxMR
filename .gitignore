@@ -1,0 +1,9 @@
+CLAUDE.md
+*.xlsx
+~$*
+_claude/
+data/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
