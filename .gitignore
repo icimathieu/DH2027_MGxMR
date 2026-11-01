@@ -7,3 +7,7 @@ data/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
+BROUILLON_BRUTAL_DH2027.md
+.claude/
+.chauffage_host
+*.part
