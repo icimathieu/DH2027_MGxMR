@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -92,6 +93,13 @@ def sync_raw(api, maxi=3000):
     log(f"HF : {len(files)} images en ligne, {ok}/{len(new)} nouvelles téléchargées")
 
 
+def sync_raw_sur(api):
+    try:
+        sync_raw(api)
+    except Exception as e:
+        log(f"téléchargement HF raté : {e}")
+
+
 def out_path(img):
     rel = img.relative_to(W / "hf" / "raw_data")
     return W / "out" / "chandra_data" / rel.parent / f"{img.stem}_chandra.json"
@@ -104,15 +112,14 @@ def status(**kw):
 def main():
     mgr = InferenceManager(method="vllm")
     api = HfApi()
-    done_total = 0
+    done_total, sync = 0, None
     while not (W / "STOP").exists():
         if not ensure_server():
             time.sleep(120)
             continue
-        try:
-            sync_raw(api)
-        except Exception as e:
-            log(f"téléchargement HF raté : {e}")
+        if sync is None or not sync.is_alive():   # téléchargement en tâche de fond : le GPU n'attend plus
+            sync = threading.Thread(target=sync_raw_sur, args=(api,), daemon=True)
+            sync.start()
         imgs = sorted((W / "hf" / "raw_data").rglob("*.jpg")) if (W / "hf" / "raw_data").exists() else []
         todo = [p for p in imgs if not out_path(p).exists() and not out_path(p).with_suffix(".giveup").exists()]
         status(raw=len(imgs), todo=len(todo), done_session=done_total)
@@ -120,31 +127,34 @@ def main():
             log(f"rien à faire ({len(imgs)} images déjà traitées) ; pause 10 min")
             time.sleep(600)
             continue
-        batch, t0, n_ok = todo[:BATCH], time.time(), 0
+        batch, t0 = todo[:BATCH], time.time()
         log(f"{len(todo)} images à traiter ; lot de {len(batch)}")
-        for i in range(0, len(batch), NPAR * 2):
-            chunk = batch[i:i + NPAR * 2]
-            items = [BatchInputItem(image=Image.open(p).convert("RGB"), prompt_type="ocr_layout") for p in chunk]
+
+        def traiter(p):
+            """Une page par requête : NPAR requêtes toujours en vol (plus d'attente de la page la plus lente d'un paquet)."""
             try:
-                res = mgr.generate(items, max_output_tokens=12384, max_workers=NPAR, vllm_api_base=API,
-                                   include_headers_footers=True, include_images=False)
+                r = mgr.generate([BatchInputItem(image=Image.open(p).convert("RGB"), prompt_type="ocr_layout")],
+                                 max_output_tokens=12384, max_workers=1, vllm_api_base=API,
+                                 include_headers_footers=True, include_images=False)[0]
             except Exception as e:
-                log(f"échec du lot ({e}) ; serveur ?")
-                break
-            for p, r in zip(chunk, res):
-                o = out_path(p)
-                o.parent.mkdir(parents=True, exist_ok=True)
-                if r.error:
-                    bad = o.with_suffix(".fail")
-                    n = int(bad.read_text()) + 1 if bad.exists() else 1
-                    bad.write_text(str(n))
-                    if n >= 2:
-                        o.with_suffix(".giveup").touch()
-                    continue
-                o.write_text(json.dumps({"uuid": p.stem, "model": "datalab-to/chandra-ocr-2", "prompt_type": "ocr_layout",
-                                         "raw": r.raw, "html": r.html, "markdown": r.markdown, "chunks": r.chunks,
-                                         "page_box": r.page_box, "token_count": r.token_count}, ensure_ascii=False))
-                n_ok += 1
+                log(f"échec {p.name} ({e}) ; serveur ?")
+                return 0
+            o = out_path(p)
+            o.parent.mkdir(parents=True, exist_ok=True)
+            if r.error:
+                bad = o.with_suffix(".fail")
+                n = int(bad.read_text()) + 1 if bad.exists() else 1
+                bad.write_text(str(n))
+                if n >= 2:
+                    o.with_suffix(".giveup").touch()
+                return 0
+            o.write_text(json.dumps({"uuid": p.stem, "model": "datalab-to/chandra-ocr-2", "prompt_type": "ocr_layout",
+                                     "raw": r.raw, "html": r.html, "markdown": r.markdown, "chunks": r.chunks,
+                                     "page_box": r.page_box, "token_count": r.token_count}, ensure_ascii=False))
+            return 1
+
+        with ThreadPoolExecutor(NPAR) as ex:
+            n_ok = sum(ex.map(traiter, batch))
         done_total += n_ok
         rate = n_ok / max(1, time.time() - t0) * 3600
         log(f"lot fini : {n_ok} pages, {rate:.0f} pages/h")
