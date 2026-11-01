@@ -4,13 +4,15 @@ Sortie par page, sans post-traitement (comme parse_folder) : pero_data/<famille>
   <uuid>_pero.xml (PAGE XML, confiances de ligne), <uuid>_pero.logits (probas par caractère), <uuid>_pero.alto.xml (ALTO).
 PAGE XML écrit AVANT l'ALTO (to_altoxml écrase la confiance de ligne). Patch shapely 2 repris du mémoire.
 
-python pero_worker.py                               boucle : toutes les images de ROOTS sans sortie (arrêt : touch /data/dh2027/STOP_PERO)
+python pero_worker.py [--part 0/2]                  boucle : toutes les images de ROOTS sans sortie (arrêt : touch /data/dh2027/STOP_PERO)
+                                                    --part i/n : seulement les images dont crc32(uuid) % n == i (plusieurs workers)
 python pero_worker.py --test img1.jpg img2.jpg …   affiche lignes, confiance moyenne, temps, VRAM
 Envoi HF et images scrapées ailleurs (imac) : pero_sync.py (autre venv).
 """
 import argparse
 import sys
 import time
+import zlib
 from pathlib import Path
 
 import cv2
@@ -72,13 +74,14 @@ def out_stem(img):
             return OUT / img.relative_to(r).with_suffix("")
 
 
-def boucle():
+def boucle(part="0/1"):
     from datetime import datetime
+    k, nk = map(int, part.split("/"))
     pp = parser()
-    log = lambda *m: print(datetime.now().strftime("%m-%d %H:%M"), *m, flush=True)
+    log = lambda *m: print(datetime.now().strftime("%m-%d %H:%M"), f"[{part}]", *m, flush=True)
     while not (ROOT / "STOP_PERO").exists():
         imgs = sorted(p for r in ROOTS if r.exists() for p in r.rglob("*.jpg"))
-        todo = [p for p in imgs if not Path(f"{out_stem(p)}_pero.alto.xml").exists()
+        todo = [p for p in imgs if zlib.crc32(p.stem.encode()) % nk == k and not Path(f"{out_stem(p)}_pero.alto.xml").exists()
                 and not Path(f"{out_stem(p)}_pero.fail").exists()]
         if not todo:
             log(f"rien à faire ({len(imgs)} images) ; pause 10 min")
@@ -103,9 +106,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--test", nargs="+")
     ap.add_argument("--out", default="/data/dh2027/pero_test")
+    ap.add_argument("--part", default="0/1")
     a = ap.parse_args()
     if not a.test:
-        sys.exit(boucle())
+        sys.exit(boucle(a.part))
     import torch
     pp = parser()
     for f in map(Path, a.test):
