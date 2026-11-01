@@ -112,6 +112,12 @@ def passe(slug, n):
     P[slug].update({k: v for k, v in P2[slug].items() if k != "graine"})
     return P2[slug].get("graine", f"{slug}-2027-p{n}")
 
+# colonne « manuscrit/imprimé » du xlsx (01/11) : tout ce qui n'est pas « imprimé » passe aussi par Kraken et HTRflow
+NON_IMPRIME = {"se_mantalslangder", "brookline_tax_lists", "ontario_assessment_rolls", "wayland_valuation_lists",
+               "se_taxeringslangder", "massachusetts_valuation_lists", "steuerakten_bw", "newark_eagles_tax", "huber_tax",
+               "leipzig_steuererklarung", "nist_sd2_1040", "lectaurep_bronod", "lectaurep_repertoires",
+               "minutier_repertoires", "ohg_girona", "testaments_poilus", "se_bouppteckningar", "kalix_bouppteckningar"}
+
 
 def ncarottes(p):
     if p["pas"] is None or p["debut"] is None:

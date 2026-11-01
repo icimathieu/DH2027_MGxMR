@@ -1,10 +1,11 @@
-"""Compagnon de pero_worker.py sur rog (venv ~/dh2027/.venv), toutes les 30 min. Arrêt : touch /data/dh2027/STOP_PERO
+"""Compagnon des workers de rog (PERO, D-FINE, Kraken, HTRflow ; venv ~/dh2027/.venv), toutes les 30 min.
+Arrêt : touch /data/dh2027/STOP_SYNC
 1. télécharge de HF les images de raw_data/ scrapées ailleurs (imac) et absentes de rog -> /data/dh2027/hf/raw_data
    (/resolve/ : quota « resolvers », pas le quota API de 1000 appels / 5 min) ;
-2. empaquette les sorties PERO brutes, sans y toucher, une archive par document :
-   pero_data/<famille>/<dataset>/<annee>/<docNN>.tar.gz = {<uuid>_pero.xml, <uuid>_pero.alto.xml, <uuid>_pero.logits}
+2. empaquette les sorties brutes de chaque modèle, sans y toucher, une archive par document :
+   <nom>_data/<famille>/<dataset>/<annee>/<docNN>.tar.gz (ex. pero : <uuid>_pero.xml, _pero.alto.xml, _pero.logits)
    (≈ 4 000 archives au lieu de 120 000 fichiers sur HF ; tar déterministe, donc inchangé = pas renvoyé) ;
-3. envoie pero_data/ sur HF.
+3. envoie <nom>_data/ sur HF.
 """
 import gzip
 import io
@@ -20,8 +21,7 @@ from huggingface_hub import HfApi, get_token
 
 REPO = "brouillonbrutal/DH2027"
 ROOT = Path("/data/dh2027")
-SRC = ROOT / "pero_out" / "pero_data"
-TARS = ROOT / "pero_out" / "tars"
+MODELES = ["pero", "dfine", "kraken", "htrflow"]
 
 
 def log(*m):
@@ -58,11 +58,11 @@ def sync_raw(api):
     log(f"HF : {len(files)} images en ligne, {ok}/{len(new)} absentes de rog téléchargées")
 
 
-def pack():
-    n = 0
-    for d in sorted(p for p in SRC.glob("*/*/*/*") if p.is_dir()):
+def pack(nom):
+    src, tars, n = ROOT / f"{nom}_out" / f"{nom}_data", ROOT / f"{nom}_out" / "tars", 0
+    for d in sorted(p for p in src.glob("*/*/*/*") if p.is_dir()):
         files = sorted(f for f in d.rglob("*") if f.is_file())
-        tar = TARS / "pero_data" / d.relative_to(SRC).parent / f"{d.name}.tar.gz"
+        tar = tars / f"{nom}_data" / d.relative_to(src).parent / f"{d.name}.tar.gz"
         if not files or (tar.exists() and tar.stat().st_mtime >= max(f.stat().st_mtime for f in files)):
             continue
         buf = io.BytesIO()
@@ -75,16 +75,25 @@ def pack():
         tar.with_suffix(".part").write_bytes(buf.getvalue())
         tar.with_suffix(".part").rename(tar)
         n += 1
-    log(f"{n} archives PERO (re)faites")
+    log(f"{n} archives {nom} (re)faites")
+    return n
+
+
+def envoi(api, nom):
+    fait = ROOT / f"{nom}_out" / "envoye"   # rien de nouveau depuis le dernier envoi réussi : pas d'appel API
+    if pack(nom):
+        fait.unlink(missing_ok=True)
+    if not fait.exists():
+        api.upload_folder(repo_id=REPO, folder_path=ROOT / f"{nom}_out" / "tars", repo_type="dataset",
+                          allow_patterns=[f"{nom}_data/**/*.tar.gz"], commit_message=f"{nom}_data (envoi automatique)")
+        fait.touch()
 
 
 while True:
-    stop = (ROOT / "STOP_PERO").exists()
+    stop = (ROOT / "STOP_SYNC").exists()
     api = HfApi()
-    for step in (lambda: sync_raw(api), pack,
-                 lambda: api.upload_folder(repo_id=REPO, folder_path=TARS, repo_type="dataset",
-                                           allow_patterns=["pero_data/**/*.tar.gz"],
-                                           commit_message="pero_data (envoi automatique)")):
+    steps = [lambda: sync_raw(api)] + [lambda nom=nom: envoi(api, nom) for nom in MODELES if (ROOT / f"{nom}_out").exists()]
+    for step in steps:
         try:
             step()
         except Exception as e:
