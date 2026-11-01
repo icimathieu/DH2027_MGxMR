@@ -1,5 +1,6 @@
 """Compagnon des workers de rog (PERO, D-FINE, Kraken, HTRflow ; venv ~/dh2027/.venv), toutes les 30 min.
 Arrêt : touch /data/dh2027/STOP_SYNC
+Ailleurs (chauffage) : DH_ROOT=~/dh2027 DH_MODELES=kraken DH_SANS_RAW=1 (empaquetage + envoi seulement).
 1. télécharge de HF les images de raw_data/ scrapées ailleurs (imac) et absentes de rog -> /data/dh2027/hf/raw_data
    (/resolve/ : quota « resolvers », pas le quota API de 1000 appels / 5 min) ;
 2. empaquette les sorties brutes de chaque modèle, sans y toucher, une archive par document :
@@ -9,6 +10,7 @@ Arrêt : touch /data/dh2027/STOP_SYNC
 """
 import gzip
 import io
+import os
 import tarfile
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -20,8 +22,8 @@ import requests
 from huggingface_hub import HfApi, get_token
 
 REPO = "brouillonbrutal/DH2027"
-ROOT = Path("/data/dh2027")
-MODELES = ["pero", "dfine", "kraken", "htrflow"]
+ROOT = Path(os.environ.get("DH_ROOT", "/data/dh2027"))
+MODELES = os.environ.get("DH_MODELES", "pero,dfine,kraken,htrflow").split(",")
 
 
 def log(*m):
@@ -92,7 +94,8 @@ def envoi(api, nom):
 while True:
     stop = (ROOT / "STOP_SYNC").exists()
     api = HfApi()
-    steps = [lambda: sync_raw(api)] + [lambda nom=nom: envoi(api, nom) for nom in MODELES if (ROOT / f"{nom}_out").exists()]
+    steps = [] if os.environ.get("DH_SANS_RAW") else [lambda: sync_raw(api)]
+    steps += [lambda nom=nom: envoi(api, nom) for nom in MODELES if (ROOT / f"{nom}_out").exists()]
     for step in steps:
         try:
             step()

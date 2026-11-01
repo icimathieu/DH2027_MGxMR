@@ -4,12 +4,14 @@ Modèle : ~/dh2027/models/ppocrv6_medium.safetensors (Zenodo 21788410). Pages : 
 Sortie brute par page : kraken_out/kraken_data/<famille>/<dataset>/<annee>/<doc>/<uuid>_kraken.alto.xml
 (ALTO de kraken : régions et lignes blla, baselines, polygones, ordre de lecture, texte, confiance par glyphe GC).
 Arrêt : touch /data/dh2027/STOP_KRAKEN. Options : voir post_pero.py.
+Répartition (01/11) : chauffage CPU = datasets NON_IMPRIME (CPU=1 DH_ROOT=~/dh2027) ; rog GPU après PERO = IMPRIME_SEUL=1
+(pages imprimées mal lues par PERO). Des datasets disjoints, donc des archives par document qui ne s'écrasent pas sur HF.
 """
 import dataclasses
 import os
 from pathlib import Path
 
-from post_pero import main, manuscrite
+from post_pero import NON_IMPRIME, main, manuscrite, rel
 
 RECO = Path.home() / "dh2027" / "models" / "ppocrv6_medium.safetensors"
 
@@ -37,4 +39,5 @@ def charger():
 
 
 if __name__ == "__main__":
-    main("kraken", charger, "_kraken.alto.xml", filtre=manuscrite)
+    imprime = lambda p: rel(p).parts[1] not in NON_IMPRIME and manuscrite(p)
+    main("kraken", charger, "_kraken.alto.xml", filtre=imprime if os.environ.get("IMPRIME_SEUL") else manuscrite)
