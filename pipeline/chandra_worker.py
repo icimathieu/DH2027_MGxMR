@@ -28,6 +28,7 @@ W = Path.home() / "dh2027"
 PORT = int(os.environ.get("PORT", 8001))
 NPAR = int(os.environ.get("NPAR", 24))
 BATCH = int(os.environ.get("BATCH", 480))       # pages entre deux envois HF (~2 h)
+RETRIES = int(os.environ.get("RETRIES", 1))     # relances si boucle de répétition (6 par défaut dans chandra : jusqu'à 7 × 12k tokens par page dense)
 API = f"http://localhost:{PORT}/v1"
 SERVE = ("PORT={p} GPU_MEM_UTIL=0.85 MAX_NUM_SEQS=24 MAX_BATCHED=8192 "
          "~/decidon_NER/_tables_nominatives_input_shared/scripts/serve_vllm_chandra.sh > /tmp/vllm_dh2027.log 2>&1")
@@ -134,7 +135,7 @@ def main():
             """Une page par requête : NPAR requêtes toujours en vol (plus d'attente de la page la plus lente d'un paquet)."""
             try:
                 r = mgr.generate([BatchInputItem(image=Image.open(p).convert("RGB"), prompt_type="ocr_layout")],
-                                 max_output_tokens=12384, max_workers=1, vllm_api_base=API,
+                                 max_output_tokens=12384, max_workers=1, max_retries=RETRIES, vllm_api_base=API,
                                  include_headers_footers=True, include_images=False)[0]
             except Exception as e:
                 log(f"échec {p.name} ({e}) ; serveur ?")
@@ -150,7 +151,7 @@ def main():
                 return 0
             o.write_text(json.dumps({"uuid": p.stem, "model": "datalab-to/chandra-ocr-2", "prompt_type": "ocr_layout",
                                      "raw": r.raw, "html": r.html, "markdown": r.markdown, "chunks": r.chunks,
-                                     "page_box": r.page_box, "token_count": r.token_count}, ensure_ascii=False))
+                                     "page_box": r.page_box, "token_count": r.token_count, "max_retries": RETRIES}, ensure_ascii=False))
             return 1
 
         with ThreadPoolExecutor(NPAR) as ex:
