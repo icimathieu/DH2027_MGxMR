@@ -4,8 +4,9 @@ Modèle : ~/dh2027/models/ppocrv6_medium.safetensors (Zenodo 21788410). Pages : 
 Sortie brute par page : kraken_out/kraken_data/<famille>/<dataset>/<annee>/<doc>/<uuid>_kraken.alto.xml
 (ALTO de kraken : régions et lignes blla, baselines, polygones, ordre de lecture, texte, confiance par glyphe GC).
 Arrêt : touch /data/dh2027/STOP_KRAKEN. Options : voir post_pero.py.
-Répartition (01/11) : chauffage CPU = datasets NON_IMPRIME (CPU=1 DH_ROOT=~/dh2027) ; rog GPU après PERO = IMPRIME_SEUL=1
-(pages imprimées mal lues par PERO). Des datasets disjoints, donc des archives par document qui ne s'écrasent pas sur HF.
+Répartition : 01/11-03/11 chauffage CPU = datasets NON_IMPRIME, rog GPU = IMPRIME_SEUL=1 (pages imprimées mal lues par PERO).
+Depuis le 03/11 : tout sur le GPU de chauffage après Chandra, pages imprimées choisies via conf_pero.tsv exporté de rog
+(post_pero.py --export-conf) ; les sorties de rog y sont copiées pour que les archives par document restent complètes.
 """
 import dataclasses
 import os

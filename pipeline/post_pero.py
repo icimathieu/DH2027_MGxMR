@@ -31,11 +31,18 @@ def rel(img):
             return img.relative_to(r).with_suffix("")
 
 
+_tsv = {}
+
+
 def conf_pero(img):
-    """Confiance moyenne des lignes PERO de la page (None tant que PERO ne l'a pas traitée)."""
+    """Confiance moyenne des lignes PERO de la page (None tant que PERO ne l'a pas traitée).
+    Sans sorties PERO locales (chauffage) : <ROOT>/conf_pero.tsv, produit sur rog par `post_pero.py --export-conf`."""
     f = PERO / f"{rel(img)}_pero.xml"
     if not f.exists():
-        return None
+        if not _tsv and (ROOT / "conf_pero.tsv").exists():
+            _tsv.update(l.split("\t") for l in (ROOT / "conf_pero.tsv").read_text().split("\n") if l)
+        c = _tsv.get(str(rel(img)))
+        return float(c) if c is not None else None
     c = [float(e.get("conf")) for l in ET.parse(f).iter() if l.tag.endswith("TextLine")
          for e in l if e.tag.endswith("TextEquiv") and e.get("conf")]
     return sum(c) / len(c) if c else 0.0
@@ -59,6 +66,15 @@ def manuscrite(img):
 
 def images():
     return sorted(p for r in ROOTS if r.exists() for p in r.rglob("*.jpg"))
+
+
+if __name__ == "__main__" and sys.argv[1:] == ["--export-conf"]:
+    # rog -> chauffage : confiance PERO de chaque page imprimée, pour que manuscrite() y marche sans les XML
+    with open(ROOT / "conf_pero.tsv", "w") as f:
+        for p in images():
+            if rel(p).parts[1] not in NON_IMPRIME and (c := conf_pero(p)) is not None:
+                f.write(f"{rel(p)}\t{c:.4f}\n")
+    sys.exit()
 
 
 def main(nom, charger, fin, filtre=None, lot=500):
