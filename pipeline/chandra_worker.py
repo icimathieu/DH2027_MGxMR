@@ -28,6 +28,8 @@ W = Path.home() / "dh2027"
 PORT = int(os.environ.get("PORT", 8001))
 NPAR = int(os.environ.get("NPAR", 24))
 BATCH = int(os.environ.get("BATCH", 480))       # pages entre deux envois HF (~2 h)
+# datasets laissés à HTRflow : Chandra y part en boucle de répétition (<th>-</th> jusqu'à 12k tokens), décision du 04/11
+SAUTER = set(os.environ.get("SAUTER", "se_mantalslangder,se_taxeringslangder").split(",")) - {""}
 RETRIES = int(os.environ.get("RETRIES", 1))     # relances si boucle de répétition (6 par défaut dans chandra : jusqu'à 7 × 12k tokens par page dense)
 API = f"http://localhost:{PORT}/v1"
 SERVE = ("PORT={p} GPU_MEM_UTIL=0.85 MAX_NUM_SEQS=24 MAX_BATCHED=8192 "
@@ -122,7 +124,8 @@ def main():
             sync = threading.Thread(target=sync_raw_sur, args=(api,), daemon=True)
             sync.start()
         imgs = sorted((W / "hf" / "raw_data").rglob("*.jpg")) if (W / "hf" / "raw_data").exists() else []
-        todo = [p for p in imgs if not out_path(p).exists() and not out_path(p).with_suffix(".giveup").exists()]
+        todo = [p for p in imgs if not out_path(p).exists() and not out_path(p).with_suffix(".giveup").exists()
+                and p.relative_to(W / "hf" / "raw_data").parts[1] not in SAUTER]
         status(raw=len(imgs), todo=len(todo), done_session=done_total)
         if not todo:
             log(f"rien à faire ({len(imgs)} images déjà traitées) ; pause 10 min")
