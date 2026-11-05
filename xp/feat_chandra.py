@@ -10,6 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 
 src, dst = Path(sys.argv[1]), Path(sys.argv[2])
+BOUCLE = 10000
 rows, labels = [], set()
 for j in sorted(src.rglob("*_chandra.json")):
     fam, ds, an, doc = j.relative_to(src).parts[:4]
@@ -25,12 +26,14 @@ for j in sorted(src.rglob("*_chandra.json")):
     r = {"famille": fam, "dataset": ds, "annee": an, "doc": doc, "uuid": d["uuid"], "W": W, "H": H,
          "n_blocs": len(d["chunks"]), "n_td": html.count("<td"), "n_tr": html.count("<tr"),
          "n_td_vide": len(re.findall(r"<td[^>]*>\s*</td>", html)), "n_case": html.count('type="checkbox"'),
-         "n_car": len("".join((d.get("markdown") or "").split())), "tokens": d.get("token_count")}
+         "n_car": len("".join((d.get("markdown") or "").split())), "tokens": d.get("token_count"),
+         # sortie tronquée ou en boucle de répétition (ex. <th>-</th> x 1 875) : proche du plafond de 12 384 tokens
+         "boucle": int((d.get("token_count") or 0) >= BOUCLE)}
     r.update({f"aire_{k}": round(v, 4) for k, v in aire.items()})
     r.update({f"nb_{k}": v for k, v in nb.items()})
     rows.append(r)
 
-cols = list(rows[0])[:14] + sorted(f"aire_{k}" for k in labels) + sorted(f"nb_{k}" for k in labels)
+cols = list(rows[0])[:15] + sorted(f"aire_{k}" for k in labels) + sorted(f"nb_{k}" for k in labels)
 with open(dst, "w", newline="") as f:
     w = csv.DictWriter(f, cols, restval=0)
     w.writeheader()

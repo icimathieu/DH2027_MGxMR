@@ -56,6 +56,7 @@ def courbe_famille(ax, d, col, agg="median", min_n=20):
 # ---------- Chandra ----------
 c = charger("feat_chandra.csv")
 if c is not None:
+    c = c[c.boucle == 0]   # sorties tronquées ou en boucle (feat_chandra.py) : hors figures
     A = [k for k in c if k.startswith("aire_")]
     c["tableau_form"] = c[["aire_Table", "aire_Form", "aire_Table-Of-Contents"]].sum(axis=1)
     groupes = {"Texte": ["aire_Text"], "Liste": ["aire_List-Group"], "Tableau": ["aire_Table", "aire_Table-Of-Contents"],

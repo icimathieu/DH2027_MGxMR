@@ -30,6 +30,7 @@ P_FEAT = {"log_lignes": "nb de lignes (log)", "taquets": "taquets d'alignement",
           "conf": "confiance PERO", "log_regions": "nb de régions (log)"}
 
 c = pd.read_csv(ICI / "data/feat_chandra.csv", dtype={"annee": str})
+c = c[c.boucle == 0]   # sorties tronquées ou en boucle (feat_chandra.py) : hors figures
 c["Texte"] = c["aire_Text"]
 c["Liste"] = c["aire_List-Group"]
 c["Tableau"] = c["aire_Table"] + c["aire_Table-Of-Contents"]
@@ -234,7 +235,7 @@ for jeu in ["PERO", "Chandra"]:
     ax.invert_yaxis()
     ax.set_xlim(0, max(1.15, d.ratio.max() + 0.05))
     ax.set_xlabel("distance entre pages d'un même document ÷ distance entre documents du dataset")
-    ax.set_title(f"{jeu} — ressemblance des pages d'un même document\n< 1 : chaque document a sa mise en page ; "
+    ax.set_title(f"{jeu} — ressemblance des pages d'un même document\n< 1 : chaque document a sa mise en page\n"
                  "≈ 1 : les pages varient autant dedans qu'entre documents", loc="left", fontsize=9.5)
     ax.grid(axis="y", visible=False)
     ax.legend(loc="lower right", fontsize=8.5)
