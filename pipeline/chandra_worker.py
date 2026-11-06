@@ -30,6 +30,8 @@ NPAR = int(os.environ.get("NPAR", 24))
 BATCH = int(os.environ.get("BATCH", 480))       # pages entre deux envois HF (~2 h)
 # datasets laissés à HTRflow : Chandra y part en boucle de répétition (<th>-</th> jusqu'à 12k tokens), décision du 04/11
 SAUTER = set(os.environ.get("SAUTER", "se_mantalslangder,se_taxeringslangder").split(",")) - {""}
+SEULS = set(os.environ.get("SEULS", "").split(",")) - {""}   # si non vide : seulement ces datasets
+MAX_TOKENS = int(os.environ.get("MAX_TOKENS", 12384))   # 4000 pour les registres suédois (06/11) : boucle coupée plus tôt
 RETRIES = int(os.environ.get("RETRIES", 1))     # relances si boucle de répétition (6 par défaut dans chandra : jusqu'à 7 × 12k tokens par page dense)
 API = f"http://localhost:{PORT}/v1"
 SERVE = ("PORT={p} GPU_MEM_UTIL=0.85 MAX_NUM_SEQS=24 MAX_BATCHED=8192 "
@@ -125,7 +127,8 @@ def main():
             sync.start()
         imgs = sorted((W / "hf" / "raw_data").rglob("*.jpg")) if (W / "hf" / "raw_data").exists() else []
         todo = [p for p in imgs if not out_path(p).exists() and not out_path(p).with_suffix(".giveup").exists()
-                and p.relative_to(W / "hf" / "raw_data").parts[1] not in SAUTER]
+                and p.relative_to(W / "hf" / "raw_data").parts[1] not in SAUTER
+                and (not SEULS or p.relative_to(W / "hf" / "raw_data").parts[1] in SEULS)]
         status(raw=len(imgs), todo=len(todo), done_session=done_total)
         if not todo:
             log(f"rien à faire ({len(imgs)} images déjà traitées) ; pause 10 min")
@@ -138,7 +141,7 @@ def main():
             """Une page par requête : NPAR requêtes toujours en vol (plus d'attente de la page la plus lente d'un paquet)."""
             try:
                 r = mgr.generate([BatchInputItem(image=Image.open(p).convert("RGB"), prompt_type="ocr_layout")],
-                                 max_output_tokens=12384, max_workers=1, max_retries=RETRIES, vllm_api_base=API,
+                                 max_output_tokens=MAX_TOKENS, max_workers=1, max_retries=RETRIES, vllm_api_base=API,
                                  include_headers_footers=True, include_images=False)[0]
             except Exception as e:
                 log(f"échec {p.name} ({e}) ; serveur ?")
@@ -154,7 +157,8 @@ def main():
                 return 0
             o.write_text(json.dumps({"uuid": p.stem, "model": "datalab-to/chandra-ocr-2", "prompt_type": "ocr_layout",
                                      "raw": r.raw, "html": r.html, "markdown": r.markdown, "chunks": r.chunks,
-                                     "page_box": r.page_box, "token_count": r.token_count, "max_retries": RETRIES}, ensure_ascii=False))
+                                     "page_box": r.page_box, "token_count": r.token_count, "max_retries": RETRIES,
+                                     "max_output_tokens": MAX_TOKENS}, ensure_ascii=False))
             return 1
 
         with ThreadPoolExecutor(NPAR) as ex:
