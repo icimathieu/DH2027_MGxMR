@@ -1,4 +1,4 @@
-"""HTRflow « Swedish Lion » du Riksarkivet, rog, venv ~/dh2027/.venv_htrflow. Pages : post_pero.manuscrite.
+"""HTRflow « Swedish Lion » du Riksarkivet, rog, venv ~/dh2027/.venv_htrflow. Pages : post_pero.manuscrite, datasets suédois seulement.
 Régions YOLO26 -> lignes YOLO26 dans les régions -> TrOCR suédois manuscrit -> ordre des lignes (seuils par défaut).
 
 Sortie brute par page : htrflow_out/htrflow_data/<famille>/<dataset>/<annee>/<doc>/<uuid>_htrflow.xml (PAGE XML)
@@ -48,5 +48,8 @@ def charger():
     return run
 
 
+# modèle suédois : seulement les datasets suédois (décision du 06/11)
+SUEDOIS = {"se_mantalslangder", "se_taxeringslangder", "se_bouppteckningar", "kalix_bouppteckningar"}
+
 if __name__ == "__main__":
-    main("htrflow", charger, "_htrflow.alto.xml", filtre=manuscrite)
+    main("htrflow", charger, "_htrflow.alto.xml", filtre=lambda p: p.parent.parent.parent.name in SUEDOIS and manuscrite(p))
