@@ -31,6 +31,9 @@ def charger():
     from htrflow.serialization import get_serializer
     from htrflow.volume.volume import Collection
 
+    if frac := os.environ.get("CUDA_FRAC"):   # plusieurs processus sur un GPU : plafonner le cache de chacun (sinon OOM)
+        import torch
+        torch.cuda.set_per_process_memory_fraction(float(frac))
     pipe = Pipeline.from_config(CONFIG)
     sers = [("_htrflow.xml", get_serializer("page")), ("_htrflow.alto.xml", get_serializer("alto"))]   # ALTO = fichier de fin
 
