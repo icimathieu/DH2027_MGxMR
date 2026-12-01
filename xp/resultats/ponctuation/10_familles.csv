@@ -1,0 +1,7 @@
+famille,docs,m_seg_ponct_part,m_mots_seg,m_virgule_100,m_point_final_100,m_point_abrev_100,m_fin_point_part,m_sq_modal_part,m_chiffres_part,m_maj_part
+fisc_roles,828,0.26,2.01,0.33,2.3,0.36,0.14,0.74,0.21,0.16
+fisc_declarations,1450,0.49,7.67,1.16,0.85,0.17,0.09,0.52,0.09,0.08
+PV_actes,567,0.35,4.58,0.65,0.68,0.11,0.09,0.65,0.04,0.07
+inventaires_apres_deces,85,0.64,4.86,0.42,1.72,0.94,0.3,0.38,0.11,0.08
+annuaires_catalogues,935,1.0,8.89,3.05,1.71,0.19,0.78,0.32,0.02,0.11
+articles_scientifiques,936,1.0,55.82,1.55,0.77,0.09,0.71,0.25,0.01,0.02

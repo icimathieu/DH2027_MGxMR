@@ -1,0 +1,49 @@
+famille,indicateur,entre jeux de données d'une famille,entre documents d'un jeu de données,entre pages d'un document
+fisc_roles,PONCTUATION,0.058,0.776,0.166
+fisc_roles,segments ponctués,0.025,0.827,0.148
+fisc_roles,signes / 100 car.,0.049,0.825,0.127
+fisc_roles,virgules / 100 car.,0.149,0.763,0.088
+fisc_roles,points / 100 car.,0.011,0.705,0.284
+fisc_roles,schéma dominant,0.058,0.758,0.184
+fisc_roles,MISE EN PAGE,0.04,0.568,0.392
+fisc_roles,surface en tableau,0.038,0.601,0.361
+fisc_roles,cellules par page,0.087,0.486,0.427
+fisc_roles,lignes par page,0.045,0.554,0.401
+fisc_roles,taquets d'alignement,0.018,0.696,0.286
+fisc_roles,lignes en rangée,0.012,0.503,0.485
+fisc_declarations,PONCTUATION,0.363,0.174,0.462
+fisc_declarations,segments ponctués,0.204,0.232,0.564
+fisc_declarations,signes / 100 car.,0.508,0.145,0.347
+fisc_declarations,virgules / 100 car.,0.379,0.151,0.471
+fisc_declarations,points / 100 car.,0.507,0.11,0.384
+fisc_declarations,schéma dominant,0.218,0.235,0.547
+fisc_declarations,MISE EN PAGE,0.169,0.246,0.586
+fisc_declarations,surface en tableau,0.097,0.272,0.632
+fisc_declarations,cellules par page,0.044,0.232,0.724
+fisc_declarations,lignes par page,0.326,0.228,0.446
+fisc_declarations,taquets d'alignement,0.171,0.224,0.605
+fisc_declarations,lignes en rangée,0.207,0.272,0.521
+annuaires_catalogues,PONCTUATION,0.263,0.441,0.296
+annuaires_catalogues,segments ponctués,0.062,0.541,0.397
+annuaires_catalogues,signes / 100 car.,0.531,0.299,0.169
+annuaires_catalogues,virgules / 100 car.,0.373,0.407,0.22
+annuaires_catalogues,points / 100 car.,0.298,0.456,0.246
+annuaires_catalogues,schéma dominant,0.05,0.501,0.449
+annuaires_catalogues,MISE EN PAGE,0.217,0.432,0.352
+annuaires_catalogues,surface en tableau,0.081,0.49,0.429
+annuaires_catalogues,cellules par page,0.112,0.443,0.444
+annuaires_catalogues,lignes par page,0.414,0.43,0.157
+annuaires_catalogues,taquets d'alignement,0.11,0.339,0.551
+annuaires_catalogues,lignes en rangée,0.365,0.457,0.178
+articles_scientifiques,PONCTUATION,0.0,0.362,0.638
+articles_scientifiques,segments ponctués,0.0,0.41,0.59
+articles_scientifiques,signes / 100 car.,0.0,0.384,0.616
+articles_scientifiques,virgules / 100 car.,0.0,0.315,0.685
+articles_scientifiques,points / 100 car.,0.0,0.318,0.682
+articles_scientifiques,schéma dominant,0.0,0.382,0.618
+articles_scientifiques,MISE EN PAGE,0.0,0.347,0.653
+articles_scientifiques,surface en tableau,0.0,0.354,0.646
+articles_scientifiques,cellules par page,0.0,0.424,0.576
+articles_scientifiques,lignes par page,0.0,0.282,0.718
+articles_scientifiques,taquets d'alignement,0.0,0.32,0.68
+articles_scientifiques,lignes en rangée,0.0,0.356,0.644

@@ -1,0 +1,32 @@
+jeu,support,lignes_PERO_dans_blocs_Chandra,lignes_PERO_dans_regions_DFINE,iou_lignes_PERO_Kraken,rho_nb_lignes_PERO_Kraken,rho_tableau_Chandra_rangees_PERO
+brookline_tax_lists,R,0.99,0.04,0.82,0.9,0.62
+massachusetts_valuation_lists,M>I,1.0,0.15,0.73,0.95,0.12
+ontario_assessment_rolls,P,1.0,0.04,0.61,0.77,0.08
+se_mantalslangder,R,0.99,0.0,0.56,0.64,0.38
+se_taxeringslangder,R>P,0.99,0.03,0.75,0.89,0.5
+wayland_valuation_lists,M>I,1.0,0.07,0.6,0.89,-0.25
+formulaires_1913_1919,I,0.99,0.89,0.62,,0.56
+huber_tax,P,0.98,0.25,0.74,0.84,0.56
+impots_2042,N,0.98,0.72,0.8,0.94,0.36
+indian_itr,N,1.0,0.13,0.73,,0.38
+irs_1040,I>N,0.99,0.31,0.79,0.94,0.11
+newark_eagles_tax,P,0.98,0.95,0.72,0.97,0.57
+nist_sd2_1040,P,0.98,0.14,0.85,0.95,0.2
+formulaires_notariat,I,0.99,0.98,0.95,0.93,0.13
+lectaurep_bronod,R,0.99,0.05,0.63,0.89,0.42
+lectaurep_repertoires,P,1.0,1.0,0.79,0.95,0.72
+ohg_girona,R,0.99,0.5,0.96,0.38,
+testaments_poilus,M,0.99,0.03,0.79,0.74,
+kalix_bouppteckningar,M>P>T,0.99,0.01,0.78,0.85,0.52
+se_bouppteckningar,M,0.99,0.46,0.71,0.93,0.5
+us_probate_forms,I,0.99,0.95,0.91,,0.71
+almanach_royal,I,0.99,0.83,0.93,0.9,0.38
+annuaires_cinema,I,0.98,0.92,0.7,0.95,-0.04
+congressional_directory,I>N,0.99,0.91,0.76,0.91,0.64
+ENPI,I,0.99,1.0,0.94,0.95,0.45
+leicester_directories,I,0.99,0.73,0.96,0.91,0.13
+nyc (Brooklyn),I,0.99,0.61,0.9,0.9,0.02
+nyc (Manhattan),I,0.99,0.74,0.62,-0.37,-0.03
+soduco_paris,I,1.0,0.8,0.92,0.98,0.04
+JSFS,I>N,0.99,0.98,0.91,0.79,0.73
+PHIL_TRANS,I,1.0,1.0,0.91,0.85,0.43

@@ -1,0 +1,25 @@
+mise_en_page,ponctuation,jeux,rho_global,rho_intra_jeu,rho_intra_longueur_controlee,n_docs
+surface en tableau (Chandra),part des lignes ponctuées,tous,-0.503,-0.202,-0.023,4760
+surface en tableau (Chandra),part des lignes ponctuées,fiables,-0.429,-0.207,-0.023,3914
+surface en tableau (Chandra),virgules / 100 car.,tous,-0.344,-0.126,-0.034,4760
+surface en tableau (Chandra),virgules / 100 car.,fiables,-0.258,-0.127,-0.033,3914
+cellules vides (Chandra),part des lignes ponctuées,tous,-0.434,0.216,0.299,2942
+cellules vides (Chandra),part des lignes ponctuées,fiables,-0.363,0.238,0.319,2156
+cellules vides (Chandra),virgules / 100 car.,tous,-0.36,-0.153,-0.152,2942
+cellules vides (Chandra),virgules / 100 car.,fiables,-0.341,-0.159,-0.163,2156
+taquets d'alignement (PERO),part des lignes ponctuées,tous,-0.512,-0.194,-0.011,4760
+taquets d'alignement (PERO),part des lignes ponctuées,fiables,-0.496,-0.198,-0.007,3914
+taquets d'alignement (PERO),virgules / 100 car.,tous,-0.4,-0.115,-0.021,4760
+taquets d'alignement (PERO),virgules / 100 car.,fiables,-0.372,-0.116,-0.018,3914
+lignes en rangée (PERO),part des lignes ponctuées,tous,-0.343,-0.42,-0.157,4760
+lignes en rangée (PERO),part des lignes ponctuées,fiables,-0.334,-0.432,-0.157,3914
+lignes en rangée (PERO),virgules / 100 car.,tous,-0.175,-0.193,-0.04,4760
+lignes en rangée (PERO),virgules / 100 car.,fiables,-0.093,-0.2,-0.041,3914
+irrégularité des largeurs (PERO),part des lignes ponctuées,tous,-0.654,-0.412,-0.139,4759
+irrégularité des largeurs (PERO),part des lignes ponctuées,fiables,-0.679,-0.42,-0.137,3914
+irrégularité des largeurs (PERO),virgules / 100 car.,tous,-0.452,-0.193,-0.036,4759
+irrégularité des largeurs (PERO),virgules / 100 car.,fiables,-0.502,-0.199,-0.038,3914
+entrées (D-FINE),part des lignes ponctuées,tous,0.513,0.168,0.153,4760
+entrées (D-FINE),part des lignes ponctuées,fiables,0.518,0.17,0.156,3914
+entrées (D-FINE),virgules / 100 car.,tous,0.556,0.191,0.178,4760
+entrées (D-FINE),virgules / 100 car.,fiables,0.574,0.193,0.18,3914

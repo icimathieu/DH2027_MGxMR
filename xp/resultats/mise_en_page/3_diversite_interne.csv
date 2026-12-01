@@ -1,0 +1,30 @@
+jeu,famille,n_docs,n_pages,dispersion,part_intra_doc
+ENPI,annuaires_catalogues,324,2987,0.245,0.322
+JSFS,articles_scientifiques,500,5259,0.708,0.635
+PHIL_TRANS,articles_scientifiques,437,2539,0.226,0.595
+almanach_royal,annuaires_catalogues,58,2013,0.53,0.704
+annuaires_cinema,annuaires_catalogues,34,1424,0.407,0.457
+brookline_tax_lists,fisc_roles,9,120,0.911,0.802
+congressional_directory,annuaires_catalogues,77,2693,0.632,0.555
+formulaires_notariat,PV_actes,8,959,0.232,0.634
+huber_tax,fisc_declarations,6,173,1.031,0.859
+impots_2042,fisc_declarations,104,534,0.911,0.634
+indian_itr,fisc_declarations,200,400,0.248,0.957
+irs_1040,fisc_declarations,713,1477,0.656,0.52
+kalix_bouppteckningar,inventaires_apres_deces,8,103,0.591,0.808
+lectaurep_repertoires,PV_actes,5,218,0.201,0.521
+leicester_directories,annuaires_catalogues,146,2213,0.552,0.32
+massachusetts_valuation_lists,fisc_roles,132,1969,0.443,0.341
+newark_eagles_tax,fisc_declarations,55,108,0.814,0.607
+nist_sd2_1040,fisc_declarations,370,2305,0.465,0.873
+nyc (Brooklyn),annuaires_catalogues,43,1313,0.48,0.328
+nyc (Manhattan),annuaires_catalogues,35,1024,0.18,0.262
+ohg_girona,PV_actes,12,596,0.255,0.939
+ontario_assessment_rolls,fisc_roles,178,2234,0.299,0.524
+se_bouppteckningar,inventaires_apres_deces,60,488,0.83,0.787
+se_mantalslangder,fisc_roles,238,1103,0.727,0.534
+se_taxeringslangder,fisc_roles,29,382,0.907,0.77
+soduco_paris,annuaires_catalogues,218,3309,0.32,0.164
+testaments_poilus,PV_actes,541,894,0.35,0.418
+us_probate_forms,inventaires_apres_deces,17,244,0.635,0.378
+wayland_valuation_lists,fisc_roles,200,2187,0.466,0.386

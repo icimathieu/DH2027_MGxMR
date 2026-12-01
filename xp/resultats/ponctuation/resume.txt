@@ -1,0 +1,360 @@
+=== 1. Vérité terrain : LECTAUREP Bronod (1742), répertoires (1830-1908), Testaments de Poilus (1909-1919)
+              dataset  source  pages  J_lettres  J_ponct  rappel  precision  rappel_virgule  precision_virgule  rappel_point  precision_point
+     lectaurep_bronod chandra    100       0.89     0.67    0.85       0.71            0.89               0.87          0.85             0.71
+     lectaurep_bronod  kraken    100       0.90     0.60    1.00       0.60            0.92               0.93          1.00             0.60
+     lectaurep_bronod    pero    100       0.52     0.45    0.98       0.45            0.94               0.23          0.99             0.68
+lectaurep_repertoires chandra    218       0.94     0.86    0.90       0.90            0.96               0.95          0.93             0.73
+lectaurep_repertoires  kraken    218       0.90     0.84    0.87       0.92            0.94               0.98          0.92             0.78
+lectaurep_repertoires    pero    218       0.49     0.57    0.68       0.73            0.64               0.94          0.91             0.57
+    testaments_poilus chandra    899       0.73     0.50    0.93       0.59            0.96               0.77          0.96             0.54
+    testaments_poilus  gtcorr    901       0.98     0.57    0.92       0.65            0.99               0.65          0.94             0.63
+    testaments_poilus  kraken    893       0.75     0.50    0.79       0.66            0.77               0.88          0.82             0.69
+    testaments_poilus    pero    893       0.39     0.31    0.65       0.46            0.58               0.63          0.81             0.50
+Densités pour 100 lettres (gt = manuscrit, gtcorr = régularisé par les éditeurs) :
+              dataset  source  virgule_100  point_100  point_final_100  point_abrev_100
+     lectaurep_bronod      gt         0.07       2.86             2.53             0.33
+lectaurep_repertoires      gt         1.66       1.08             0.83             0.25
+    testaments_poilus      gt         0.91       0.71             0.64             0.07
+    testaments_poilus  gtcorr         1.35       1.04             1.02             0.02
+     lectaurep_bronod chandra         0.07       3.36             2.75             0.62
+lectaurep_repertoires chandra         1.74       1.40             0.92             0.48
+    testaments_poilus chandra         0.90       0.99             0.79             0.20
+     lectaurep_bronod  kraken         0.07       4.67             3.58             1.09
+lectaurep_repertoires  kraken         1.62       1.29             0.90             0.39
+    testaments_poilus  kraken         0.69       0.74             0.58             0.17
+     lectaurep_bronod    pero         0.36       5.33             4.03             1.30
+lectaurep_repertoires    pero         1.62       2.47             1.61             0.86
+    testaments_poilus    pero         1.16       1.60             1.11             0.49
+
+=== 2. Accord entre modèles (Jaccard pondéré, médiane des pages) : lettres vs ponctuation
+                          jeu support          paire  J_let  J_ponct      n         niveau
+          brookline_tax_lists       R chandra–kraken   0.85     0.21   91.0  accord faible
+massachusetts_valuation_lists     M>I   chandra–pero   0.93     0.86 1953.0    accord fort
+     ontario_assessment_rolls       P chandra–kraken   0.69     0.37 2226.0  accord faible
+            se_mantalslangder       R kraken–htrflow   0.72     0.43 3780.0  accord faible
+          se_taxeringslangder     R>P kraken–htrflow   0.67     0.46  660.0  accord faible
+      wayland_valuation_lists     M>I   chandra–pero   0.68     0.65 2174.0   accord moyen
+        formulaires_1913_1919       I   chandra–pero    NaN      NaN    NaN  accord faible
+                    huber_tax       P chandra–kraken   0.92     0.78  165.0   accord moyen
+                  impots_2042       N   chandra–pero   0.95     0.69  501.0   accord moyen
+                   indian_itr       N   chandra–pero   0.95     0.93  400.0    accord fort
+                     irs_1040     I>N   chandra–pero   0.99     0.81 1477.0    accord fort
+            newark_eagles_tax       P chandra–kraken   0.96     0.90  105.0    accord fort
+                nist_sd2_1040       P chandra–kraken   0.97     0.81 2305.0    accord fort
+         formulaires_notariat       I   chandra–pero   0.97     0.90  959.0    accord fort
+             lectaurep_bronod       R chandra–kraken   0.86     0.62   98.0 vérité terrain
+        lectaurep_repertoires       P chandra–kraken   0.89     0.85  218.0 vérité terrain
+                   ohg_girona       R chandra–kraken   0.82     0.36  596.0  accord faible
+            testaments_poilus       M chandra–kraken   0.82     0.50  855.0 vérité terrain
+        kalix_bouppteckningar   M>P>T kraken–htrflow   0.82     0.47  101.0  accord faible
+           se_bouppteckningar       M kraken–htrflow   0.78     0.50  546.0  accord faible
+             us_probate_forms       I   chandra–pero   1.00     0.92  238.0    accord fort
+               almanach_royal       I   chandra–pero   0.95     0.95 2003.0    accord fort
+             annuaires_cinema       I   chandra–pero   0.98     0.98 1419.0    accord fort
+      congressional_directory     I>N   chandra–pero   1.00     0.97 2586.0    accord fort
+                         ENPI       I   chandra–pero   1.00     0.90 2978.0    accord fort
+        leicester_directories       I   chandra–pero   1.00     0.97 2210.0    accord fort
+               nyc (Brooklyn)       I   chandra–pero   0.98     0.96 1311.0    accord fort
+              nyc (Manhattan)       I   chandra–pero   0.99     0.94 1024.0    accord fort
+                 soduco_paris       I   chandra–pero   0.98     0.96 3307.0    accord fort
+                         JSFS     I>N   chandra–pero   0.99     0.93 5228.0    accord fort
+                   PHIL_TRANS       I   chandra–pero   1.00     0.94 2535.0    accord fort
+Jeux retenus pour les mesures fines (accord fort ou vérité terrain) : 20 ['massachusetts_valuation_lists', 'indian_itr', 'irs_1040', 'newark_eagles_tax', 'nist_sd2_1040', 'formulaires_notariat', 'lectaurep_bronod', 'lectaurep_repertoires', 'testaments_poilus', 'us_probate_forms', 'almanach_royal', 'annuaires_cinema', 'congressional_directory', 'ENPI', 'leicester_directories', 'nyc (Brooklyn)', 'nyc (Manhattan)', 'soduco_paris', 'JSFS', 'PHIL_TRANS']
+Accord par signe (somme des min / somme des max) :
+paire  imprimé (Chandra–PERO)  manuscrit (Chandra–Kraken)
+signe                                                    
+! ?                      0.66                        0.52
+( )                      0.94                        0.84
+,                        0.97                        0.77
+.                        0.93                        0.60
+:                        0.92                        0.31
+;                        0.96                        0.71
+« »                      0.40                        0.33
+–                        0.71                        0.59
+
+=== 4. D'où vient la variance des indicateurs de ponctuation ? (somme des carrés emboîtée, pages)
+                   entre jeux de données  entre documents d'un jeu  entre pages d'un document                  famille
+m_seg_ponct_part                   0.398                     0.413                      0.189               fisc_roles
+m_virgule_100                      0.249                     0.568                      0.184               fisc_roles
+m_point_final_100                  0.091                     0.492                      0.417               fisc_roles
+m_sq_modal_part                    0.480                     0.340                      0.180               fisc_roles
+m_mots_seg                         0.449                     0.306                      0.245               fisc_roles
+m_chiffres_part                    0.186                     0.340                      0.473               fisc_roles
+m_maj_part                         0.320                     0.585                      0.095               fisc_roles
+m_seg_ponct_part                   0.204                     0.232                      0.564        fisc_declarations
+m_virgule_100                      0.378                     0.151                      0.471        fisc_declarations
+m_point_final_100                  0.484                     0.120                      0.396        fisc_declarations
+m_sq_modal_part                    0.218                     0.235                      0.547        fisc_declarations
+m_mots_seg                         0.205                     0.215                      0.579        fisc_declarations
+m_chiffres_part                    0.336                     0.156                      0.508        fisc_declarations
+m_maj_part                         0.400                     0.129                      0.470        fisc_declarations
+m_seg_ponct_part                   0.716                     0.115                      0.169                 PV_actes
+m_virgule_100                      0.404                     0.242                      0.354                 PV_actes
+m_point_final_100                  0.154                     0.335                      0.511                 PV_actes
+m_sq_modal_part                    0.467                     0.193                      0.340                 PV_actes
+m_mots_seg                         0.631                     0.101                      0.269                 PV_actes
+m_chiffres_part                    0.281                     0.255                      0.464                 PV_actes
+m_maj_part                         0.223                     0.188                      0.590                 PV_actes
+m_seg_ponct_part                   0.168                     0.410                      0.422  inventaires_apres_deces
+m_virgule_100                      0.307                     0.315                      0.378  inventaires_apres_deces
+m_point_final_100                  0.055                     0.324                      0.621  inventaires_apres_deces
+m_sq_modal_part                    0.065                     0.384                      0.551  inventaires_apres_deces
+m_mots_seg                         0.359                     0.405                      0.236  inventaires_apres_deces
+m_chiffres_part                    0.008                     0.755                      0.237  inventaires_apres_deces
+m_maj_part                         0.010                     0.316                      0.674  inventaires_apres_deces
+m_seg_ponct_part                   0.067                     0.536                      0.398     annuaires_catalogues
+m_virgule_100                      0.374                     0.406                      0.220     annuaires_catalogues
+m_point_final_100                  0.289                     0.420                      0.291     annuaires_catalogues
+m_sq_modal_part                    0.066                     0.485                      0.449     annuaires_catalogues
+m_mots_seg                         0.212                     0.439                      0.349     annuaires_catalogues
+m_chiffres_part                    0.171                     0.423                      0.406     annuaires_catalogues
+m_maj_part                         0.341                     0.313                      0.346     annuaires_catalogues
+m_seg_ponct_part                   0.098                     0.367                      0.535   articles_scientifiques
+m_virgule_100                      0.243                     0.258                      0.499   articles_scientifiques
+m_point_final_100                  0.001                     0.354                      0.645   articles_scientifiques
+m_sq_modal_part                    0.023                     0.364                      0.613   articles_scientifiques
+m_mots_seg                         0.243                     0.314                      0.444   articles_scientifiques
+m_chiffres_part                    0.051                     0.337                      0.612   articles_scientifiques
+m_maj_part                         0.054                     0.279                      0.667   articles_scientifiques
+Diversité interne (dispersion, part intra-document) :
+                          jeu                 famille  n_docs  n_pages  dispersion  part_intra_doc
+                         ENPI    annuaires_catalogues     324     2983        0.32            0.40
+                         JSFS  articles_scientifiques     500     5234        0.70            0.63
+                   PHIL_TRANS  articles_scientifiques     436     2533        0.27            0.59
+               almanach_royal    annuaires_catalogues      58     2014        0.58            0.60
+             annuaires_cinema    annuaires_catalogues      34     1420        0.39            0.62
+          brookline_tax_lists              fisc_roles       9      102        1.43            0.74
+      congressional_directory    annuaires_catalogues      77     2588        0.78            0.53
+         formulaires_notariat                PV_actes       8      959        0.33            0.78
+                    huber_tax       fisc_declarations       6      178        1.42            0.97
+                  impots_2042       fisc_declarations     104      531        0.52            0.61
+                   indian_itr       fisc_declarations     200      400        0.14            0.97
+                     irs_1040       fisc_declarations     713     1477        0.23            0.47
+        kalix_bouppteckningar inventaires_apres_deces       8      101        0.40            0.81
+        lectaurep_repertoires                PV_actes       5      218        0.20            0.45
+        leicester_directories    annuaires_catalogues     146     2212        0.46            0.44
+massachusetts_valuation_lists              fisc_roles     132     1970        0.75            0.23
+            newark_eagles_tax       fisc_declarations      55      106        0.79            0.58
+                nist_sd2_1040       fisc_declarations     370     2305        0.20            0.88
+               nyc (Brooklyn)    annuaires_catalogues      43     1312        0.66            0.24
+              nyc (Manhattan)    annuaires_catalogues      35     1024        0.61            0.15
+                   ohg_girona                PV_actes      12      596        0.19            0.95
+     ontario_assessment_rolls              fisc_roles     178     2227        0.68            0.39
+           se_bouppteckningar inventaires_apres_deces      60      551        0.49            0.69
+            se_mantalslangder              fisc_roles     280     3798        0.42            0.42
+          se_taxeringslangder              fisc_roles      29      666        0.68            0.73
+                 soduco_paris    annuaires_catalogues     218     3308        0.22            0.37
+            testaments_poilus                PV_actes     541      892        0.30            0.36
+             us_probate_forms inventaires_apres_deces      17      238        1.26            0.28
+      wayland_valuation_lists              fisc_roles     200     2177        0.86            0.24
+
+=== 5. Tendances avec l'année (rho de Spearman, documents) : source de référence / second modèle
+indicateur                     seg_ponct_part  virgule_100  point_final_100  point_abrev_100  fin_point_part  sq_modal_part  mots_seg  chiffres_part  ditto_100m  maj_part
+jeu                                                                                                                                                                       
+massachusetts_valuation_lists            0.08         0.25            -0.18             0.35            0.03          -0.10      0.04          -0.23       -0.18      0.25
+ontario_assessment_rolls                -0.16        -0.31            -0.16             0.35           -0.42           0.16     -0.03           0.20        0.00      0.53
+se_mantalslangder                        0.09         0.32             0.24             0.44            0.17          -0.09     -0.08           0.61        0.31      0.25
+se_taxeringslangder                     -0.65        -0.30             0.06            -0.43           -0.52           0.66     -0.68           0.50        0.54     -0.77
+wayland_valuation_lists                  0.22         0.45            -0.04             0.22           -0.08          -0.22      0.08          -0.35       -0.25      0.12
+impots_2042                             -0.06        -0.15            -0.09            -0.17           -0.01           0.04      0.02           0.02         NaN     -0.04
+irs_1040                                -0.36         0.05            -0.01             0.21            0.06           0.38     -0.16           0.48        0.02     -0.32
+testaments_poilus                        0.08         0.11             0.03            -0.01            0.06          -0.08      0.05          -0.09       -0.04     -0.05
+se_bouppteckningar                      -0.03         0.01             0.19             0.04            0.31           0.03      0.20          -0.03        0.07      0.17
+almanach_royal                          -0.19        -0.14            -0.16            -0.10           -0.18           0.33     -0.14           0.12         NaN      0.17
+annuaires_cinema                        -0.25        -0.08             0.26             0.71           -0.18           0.07     -0.07           0.56         NaN      0.13
+congressional_directory                 -0.46         0.27            -0.18             0.38           -0.61          -0.11     -0.13           0.63       -0.20      0.39
+ENPI                                    -0.03        -0.05            -0.16            -0.32            0.29          -0.54      0.01          -0.11         NaN     -0.17
+leicester_directories                    0.09        -0.10             0.38             0.52           -0.24          -0.31      0.24           0.62       -0.24      0.17
+nyc (Brooklyn)                          -0.14         0.17             0.31             0.46            0.48          -0.37      0.39           0.64        0.58      0.71
+nyc (Manhattan)                         -0.89        -0.67            -0.40            -0.63           -0.43           0.51     -0.08           0.64        0.28      0.83
+soduco_paris                            -0.41        -0.17            -0.15            -0.46           -0.27          -0.18      0.08          -0.05       -0.11      0.05
+JSFS                                     0.24        -0.34            -0.25            -0.21           -0.03          -0.36      0.18          -0.30       -0.02      0.11
+PHIL_TRANS                              -0.05        -0.39            -0.09             0.01           -0.23           0.34      0.32           0.04       -0.02     -0.27
+Tendances confirmées par le second modèle (même signe, |rho| >= 0,3 et 0,2) :
+   nyc (Manhattan)                  seg_ponct_part     -0.89 / -0.78  (1847-1920, 35 doc.)
+   se_taxeringslangder              maj_part           -0.77 / -0.77  (1760-1910, 29 doc.)
+   se_taxeringslangder              mots_seg           -0.68 / -0.35  (1760-1910, 29 doc.)
+   nyc (Manhattan)                  virgule_100        -0.67 / -0.86  (1847-1920, 35 doc.)
+   se_taxeringslangder              seg_ponct_part     -0.65 / -0.57  (1760-1910, 29 doc.)
+   nyc (Manhattan)                  point_abrev_100    -0.63 / -0.56  (1847-1920, 35 doc.)
+   congressional_directory          fin_point_part     -0.61 / -0.25  (1869-2019, 77 doc.)
+   se_taxeringslangder              fin_point_part     -0.52 / -0.33  (1760-1910, 29 doc.)
+   soduco_paris                     point_abrev_100    -0.46 / -0.47  (1790-1910, 218 doc.)
+   congressional_directory          seg_ponct_part     -0.46 / -0.53  (1869-2019, 77 doc.)
+   se_taxeringslangder              point_abrev_100    -0.43 / -0.54  (1760-1910, 29 doc.)
+   nyc (Manhattan)                  fin_point_part     -0.43 / -0.43  (1847-1920, 35 doc.)
+   soduco_paris                     seg_ponct_part     -0.41 / -0.35  (1790-1910, 218 doc.)
+   nyc (Manhattan)                  point_final_100    -0.40 / -0.43  (1847-1920, 35 doc.)
+   PHIL_TRANS                       virgule_100        -0.39 / -0.37  (1660-1800, 436 doc.)
+   nyc (Brooklyn)                   sq_modal_part      -0.37 / -0.31  (1825-1910, 43 doc.)
+   irs_1040                         seg_ponct_part     -0.36 / -0.39  (1918-2026, 713 doc.)
+   JSFS                             virgule_100        -0.34 / -0.27  (1860-2020, 500 doc.)
+   irs_1040                         maj_part           -0.32 / -0.35  (1918-2026, 713 doc.)
+   ENPI                             point_abrev_100    -0.32 / -0.36  (1797-1849, 324 doc.)
+   ontario_assessment_rolls         virgule_100        -0.31 / -0.33  (1845-1945, 178 doc.)
+   leicester_directories            sq_modal_part      -0.31 / -0.23  (1780-1910, 146 doc.)
+   se_taxeringslangder              virgule_100        -0.30 / -0.56  (1760-1910, 29 doc.)
+   se_mantalslangder                ditto_100m         +0.31 / +0.29  (1645-1815, 280 doc.)
+   nyc (Brooklyn)                   point_final_100    +0.31 / +0.22  (1825-1910, 43 doc.)
+   se_mantalslangder                virgule_100        +0.32 / +0.37  (1645-1815, 280 doc.)
+   almanach_royal                   sq_modal_part      +0.33 / +0.33  (1730-1790, 58 doc.)
+   ontario_assessment_rolls         point_abrev_100    +0.35 / +0.43  (1845-1945, 178 doc.)
+   massachusetts_valuation_lists    point_abrev_100    +0.35 / +0.32  (1800-1940, 132 doc.)
+   leicester_directories            point_final_100    +0.38 / +0.36  (1780-1910, 146 doc.)
+   irs_1040                         sq_modal_part      +0.38 / +0.38  (1918-2026, 713 doc.)
+   congressional_directory          point_abrev_100    +0.38 / +0.30  (1869-2019, 77 doc.)
+   congressional_directory          maj_part           +0.39 / +0.32  (1869-2019, 77 doc.)
+   nyc (Brooklyn)                   point_abrev_100    +0.46 / +0.45  (1825-1910, 43 doc.)
+   irs_1040                         chiffres_part      +0.48 / +0.47  (1918-2026, 713 doc.)
+   nyc (Manhattan)                  sq_modal_part      +0.51 / +0.56  (1847-1920, 35 doc.)
+   leicester_directories            point_abrev_100    +0.52 / +0.51  (1780-1910, 146 doc.)
+   ontario_assessment_rolls         maj_part           +0.53 / +0.67  (1845-1945, 178 doc.)
+   se_taxeringslangder              ditto_100m         +0.54 / +0.64  (1760-1910, 29 doc.)
+   annuaires_cinema                 chiffres_part      +0.56 / +0.57  (1917-1957, 34 doc.)
+   nyc (Brooklyn)                   ditto_100m         +0.58 / +0.58  (1825-1910, 43 doc.)
+   se_mantalslangder                chiffres_part      +0.61 / +0.68  (1645-1815, 280 doc.)
+   leicester_directories            chiffres_part      +0.62 / +0.59  (1780-1910, 146 doc.)
+   congressional_directory          chiffres_part      +0.63 / +0.63  (1869-2019, 77 doc.)
+   nyc (Brooklyn)                   chiffres_part      +0.64 / +0.65  (1825-1910, 43 doc.)
+   nyc (Manhattan)                  chiffres_part      +0.64 / +0.78  (1847-1920, 35 doc.)
+   se_taxeringslangder              sq_modal_part      +0.66 / +0.57  (1760-1910, 29 doc.)
+   nyc (Brooklyn)                   maj_part           +0.71 / +0.64  (1825-1910, 43 doc.)
+   annuaires_cinema                 point_abrev_100    +0.71 / +0.67  (1917-1957, 34 doc.)
+   nyc (Manhattan)                  maj_part           +0.83 / +0.56  (1847-1920, 35 doc.)
+
+=== 6. Schéma de ponctuation dominant (squelette le plus fréquent des segments d'une page), par jeu et demi-siècle
+                          jeu  periode                            schema  part  pages
+                         ENPI     1750            .. 45% | . 18% | ∅ 12%  0.36    156
+                         ENPI     1800             . 33% | ∅ 11% | ,. 5%  0.27   2827
+               almanach_royal     1700          . 28% | ,. 23% | ,,. 16%  0.31    523
+               almanach_royal     1750            . 27% | ,. 21% | ∅ 12%  0.35   1492
+             annuaires_cinema     1900 ∅ 26% | ()--,.,. 9% | (),,.(); 7%  0.25   1125
+             annuaires_cinema     1950      ∅ 37% | (),,.(); 28% | .. 9%  0.33    295
+          brookline_tax_lists     1700             ∅ 57% | . 14% | - 14%  0.75      7
+          brookline_tax_lists     1750         ∅ 78% | .... 10% | --- 2%  0.83     87
+          brookline_tax_lists     1800                            ∅ 100%  0.56      4
+          brookline_tax_lists     1850        ,----- 50% | ∅ 25% | . 25%  0.40      4
+      congressional_directory     1850      . 66% | .,. 7% | .-,,,,,, 4%  0.35    585
+      congressional_directory     1900          . 29% | ∅ 26% | .-.,. 9%  0.34    843
+      congressional_directory     1950        ∅ 25% | . 8% | .-.,,,.. 5%  0.31    833
+      congressional_directory     2000           ∅ 22% | .-. 22% | , 12%  0.27    327
+         formulaires_notariat     1600       , 35% | ∅ 19% | ,,,,,,,, 8%  0.38    120
+         formulaires_notariat     1700          . 30% | ,. 14% | ,,. 10%  0.22    120
+         formulaires_notariat     1750       . 25% | ,. 8% | ,,,,,,,, 8%  0.25    240
+         formulaires_notariat     1800      . 32% | ,. 11% | ,,,,,,,, 8%  0.18    120
+         formulaires_notariat     1850              . 35% | ∅ 8% | .. 5%  0.20    359
+             lectaurep_bronod     1700             ∅ 83% | . 11% | .. 5%  0.66     98
+        lectaurep_repertoires     1800                      ∅ 93% | . 7%  0.43     30
+        lectaurep_repertoires     1850                            ∅ 100%  0.55    100
+        lectaurep_repertoires     1900                            ∅ 100%  0.75     88
+        leicester_directories     1750            ,, 35% | , 18% | ∅ 13%  0.49    209
+        leicester_directories     1800          , 25% | ,, 13% | ,,, 13%  0.36    853
+        leicester_directories     1850            , 32% | ,, 18% | ∅ 10%  0.34    898
+        leicester_directories     1900            ∅ 23% | ,, 20% | , 19%  0.26    252
+massachusetts_valuation_lists     1800              ∅ 95% | -. 2% | , 2%  0.72     41
+massachusetts_valuation_lists     1850               ∅ 90% | , 8% | . 1%  0.85    941
+massachusetts_valuation_lists     1900               ∅ 96% | , 3% | . 0%  0.71    989
+               nyc (Brooklyn)     1800            , 59% | ∅ 21% | ,, 17%  0.74    556
+               nyc (Brooklyn)     1850             ,, 53% | , 12% | . 8%  0.26    601
+               nyc (Brooklyn)     1900            ∅ 77% | ,, 15% | ., 6%  0.89    155
+              nyc (Manhattan)     1800                           ,, 100%  0.27     40
+              nyc (Manhattan)     1850       ,,. 38% | ,, 33% | -,,. 14%  0.22    687
+              nyc (Manhattan)     1900              - 57% | ∅ 32% | . 7%  0.77    297
+                   ohg_girona     1750             ∅ 62% | , 17% | . 15%  0.33    596
+     ontario_assessment_rolls     1800                            ∅ 100%  0.89     17
+     ontario_assessment_rolls     1850              ∅ 100% | . 0% | - 0%  0.82   1096
+     ontario_assessment_rolls     1900             ∅ 100% | ,. 0% | . 0%  0.85   1114
+            se_mantalslangder     1600              ∅ 86% | . 8% | .. 3%  0.54     77
+            se_mantalslangder     1650             ∅ 83% | . 10% | .. 3%  0.43   1111
+            se_mantalslangder     1700             ∅ 86% | . 9% | ... 2%  0.49    982
+            se_mantalslangder     1750              ∅ 88% | . 6% | .. 2%  0.42   1155
+            se_mantalslangder     1800             ∅ 89% | . 8% | ... 2%  0.42    473
+          se_taxeringslangder     1750             ∅ 64% | . 20% | .. 8%  0.40    251
+          se_taxeringslangder     1800             ∅ 75% | . 18% | .. 6%  0.50     71
+          se_taxeringslangder     1850           ∅ 91% | . 8% | ..... 0%  0.62    217
+          se_taxeringslangder     1900                      ∅ 98% | - 2%  0.66    127
+                 soduco_paris     1750  ,.,.-. 30% | ,. 16% | ,,.,-. 11%  0.34    140
+                 soduco_paris     1800     ,,,. 31% | ,.,. 22% | ,,. 13%  0.35   1398
+                 soduco_paris     1850       ,,. 30% | ,,,. 25% | ,. 23%  0.38   1437
+                 soduco_paris     1900         ,. 25% | ,.,. 17% | ∅ 17%  0.23    333
+            testaments_poilus     1900               ∅ 95% | . 2% | , 1%  0.64    892
+      wayland_valuation_lists     1800                      ∅ 98% | - 2%  0.93     53
+      wayland_valuation_lists     1850                      ∅ 99% | . 1%  0.85    866
+      wayland_valuation_lists     1900            ∅ 85% | - 11% | ,.- 3%  0.81   1036
+      wayland_valuation_lists     1950        ∅ 98% | , 1% | :.,,,,.: 0%  0.78    222
+
+=== 7. Annuaires : fin d'entrée (PERO, lignes physiques) et marques de répétition, par demi-siècle
+                                 p_fin_point_part  p_seg_ponct_part  p_virgule_100  p_point_abrev_100  p_ditto_100m  c_ditto_100m  p_mots_seg
+jeu                     periode                                                                                                              
+ENPI                    1750                 0.47              0.93           1.95               0.00          0.00          0.00        5.53
+                        1800                 0.22              0.83           1.62               0.00          0.00          0.00        7.23
+almanach_royal          1700                 0.63              0.94           3.48               0.19          0.00          0.00        6.14
+                        1750                 0.55              0.94           3.52               0.19          0.00          0.00        5.68
+annuaires_cinema        1900                 0.53              0.90           4.32               1.77          0.00          0.00        4.88
+                        1950                 0.44              0.82           4.26               2.18          0.00          0.00        3.73
+congressional_directory 1850                 0.30              0.97           2.77               0.03          0.00          0.00       10.54
+                        1900                 0.31              0.89           2.53               0.20          0.00          0.00        6.83
+                        1950                 0.36              0.89           3.22               0.23          0.00          0.00        6.40
+                        2000                 0.17              0.86           3.19               0.21          0.00          0.00        6.91
+leicester_directories   1750                 0.10              0.90           5.26               0.04          0.00          0.00        4.08
+                        1800                 0.13              0.91           3.54               0.22          0.00          0.00        5.17
+                        1850                 0.10              0.90           3.48               0.42          0.00          0.00        5.66
+                        1900                 0.07              0.90           3.28               0.65          0.00          0.00        4.48
+nyc (Brooklyn)          1800                 0.04              0.90           2.93               0.38          0.00          0.00        5.38
+                        1850                 0.09              0.85           4.15               2.12          0.00          0.00        5.73
+                        1900                 0.03              0.10           0.24               0.10          1.12          9.74        4.63
+nyc (Manhattan)         1800                 0.04              0.92           5.13               2.89          0.00          0.00        6.25
+                        1850                 0.19              0.93           4.98               2.89          0.00          0.00        6.29
+                        1900                 0.01              0.51           0.22               0.06          0.05          0.00        5.20
+soduco_paris            1750                 0.85              0.95           6.57               2.22          0.00          0.00        6.64
+                        1800                 0.74              0.98           6.20               1.74          0.00          0.00        4.83
+                        1850                 0.61              0.96           5.65               1.01          0.00          0.00        3.86
+                        1900                 0.53              0.92           4.31               1.14          0.00          0.00        3.72
+
+=== 8. Testaments de Poilus : ce que les éditeurs ajoutent
+   ,    manuscrit   3028  édition   4582  x1.51
+   .    manuscrit   2375  édition   3524  x1.48
+   ;    manuscrit    120  édition    121  x1.01
+   :    manuscrit    200  édition    219  x1.09
+   –    manuscrit   1011  édition   1375  x1.36
+   ( )  manuscrit    742  édition    760  x1.02
+   pages sans aucune virgule dans le manuscrit : 38% ; sans aucun point : 25%
+
+=== 9. LECTAUREP répertoires (vérité terrain) : lignes pré-imprimées vs manuscrites
+   pré-imprimé    1761 lignes ; ponctuées 29% ; virgules 1.15 / 100 car. ; points 1.27 ; parenthèses 0.00 ; mots par ligne 2.0
+   manuscrit     27245 lignes ; ponctuées 38% ; virgules 1.43 / 100 car. ; points 0.91 ; parenthèses 1.48 ; mots par ligne 3.6
+
+=== 10. Médiane des documents par famille (source de référence)
+                         docs  m_seg_ponct_part  m_mots_seg  m_virgule_100  m_point_final_100  m_point_abrev_100  m_fin_point_part  m_sq_modal_part  m_chiffres_part  m_maj_part
+famille                                                                                                                                                                         
+fisc_roles                828              0.26        2.01           0.33               2.30               0.36              0.14             0.74             0.21        0.16
+fisc_declarations        1450              0.49        7.67           1.16               0.85               0.17              0.09             0.52             0.09        0.08
+PV_actes                  567              0.35        4.58           0.65               0.68               0.11              0.09             0.65             0.04        0.07
+inventaires_apres_deces    85              0.64        4.86           0.42               1.72               0.94              0.30             0.38             0.11        0.08
+annuaires_catalogues      935              1.00        8.89           3.05               1.71               0.19              0.78             0.32             0.02        0.11
+articles_scientifiques    936              1.00       55.82           1.55               0.77               0.09              0.71             0.25             0.01        0.02
+                                docs  jeux  seg_ponct  mots_seg  virgules  schema  chiffres
+famille                 siecle                                                             
+PV_actes                1600       1     1       0.83      6.41      2.06    0.38      0.00
+                        1700      16     3       0.70      8.76      0.79    0.32      0.00
+                        1800       6     2       1.00     28.00      1.73    0.23      0.02
+                        1900     544     2       0.34      4.52      0.63    0.66      0.04
+annuaires_catalogues    1700      94     4       1.00      7.46      3.46    0.36      0.01
+                        1800     686     6       1.00      9.98      2.78    0.31      0.02
+                        1900     145     6       0.94      7.95      3.49    0.30      0.06
+                        2000      10     1       0.84      9.52      3.27    0.26      0.12
+articles_scientifiques  1600      73     1       1.00     89.22      2.02    0.20      0.01
+                        1700     356     1       1.00    106.10      1.94    0.25      0.01
+                        1800     138     2       0.76     19.24      1.40    0.39      0.06
+                        1900     327     1       0.87     25.89      1.09    0.25      0.02
+                        2000      42     1       1.00     34.24      1.10    0.18      0.02
+fisc_declarations       1900     769     5       0.54      8.29      1.20    0.46      0.08
+                        2000     681     3       0.38      6.84      0.87    0.62      0.09
+fisc_roles              1600      88     1       0.57      3.76      0.11    0.44      0.06
+                        1700     176     3       0.55      3.47      0.20    0.46      0.12
+                        1800     299     6       0.18      1.75      0.38    0.82      0.25
+                        1900     265     4       0.18      1.72      0.50    0.82      0.25
+inventaires_apres_deces 1600       2     1       0.61      5.21      1.19    0.42      0.03
+                        1700      25     1       0.62      4.40      0.33    0.38      0.12
+                        1800      50     3       0.64      4.98      0.47    0.36      0.10
+                        1900       8     2       0.79      5.81      1.78    0.48      0.08

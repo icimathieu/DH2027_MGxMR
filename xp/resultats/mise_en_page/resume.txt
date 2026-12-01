@@ -1,0 +1,232 @@
+=== 1. Accord entre modèles sur la mise en page (médiane des pages)
+Vérité terrain LECTAUREP (lignes de référence) : iou, part des lignes de référence couvertes (couv_a), part du masque du modèle sur des lignes (couv_b)
+                                   iou  couv_a  couv_b
+dataset               paire                           
+lectaurep_bronod      gt>chandra  0.47    0.71    0.60
+                      gt>dfine    0.01    0.01    0.11
+                      gt>kraken   0.35    0.47    0.58
+                      gt>pero     0.24    0.30    0.58
+lectaurep_repertoires gt>chandra  0.60    0.98    0.62
+                      gt>dfine    0.58    0.99    0.59
+                      gt>kraken   0.81    0.83    0.96
+                      gt>pero     0.68    0.69    0.98
+                          jeu support  lignes_PERO_dans_blocs_Chandra  lignes_PERO_dans_regions_DFINE  iou_lignes_PERO_Kraken  rho_nb_lignes_PERO_Kraken  rho_tableau_Chandra_rangees_PERO
+          brookline_tax_lists       R                            0.99                            0.04                    0.82                       0.90                              0.62
+massachusetts_valuation_lists     M>I                            1.00                            0.15                    0.73                       0.95                              0.12
+     ontario_assessment_rolls       P                            1.00                            0.04                    0.61                       0.77                              0.08
+            se_mantalslangder       R                            0.99                            0.00                    0.56                       0.64                              0.38
+          se_taxeringslangder     R>P                            0.99                            0.03                    0.75                       0.89                              0.50
+      wayland_valuation_lists     M>I                            1.00                            0.07                    0.60                       0.89                             -0.25
+        formulaires_1913_1919       I                            0.99                            0.89                    0.62                        NaN                              0.56
+                    huber_tax       P                            0.98                            0.25                    0.74                       0.84                              0.56
+                  impots_2042       N                            0.98                            0.72                    0.80                       0.94                              0.36
+                   indian_itr       N                            1.00                            0.13                    0.73                        NaN                              0.38
+                     irs_1040     I>N                            0.99                            0.31                    0.79                       0.94                              0.11
+            newark_eagles_tax       P                            0.98                            0.95                    0.72                       0.97                              0.57
+                nist_sd2_1040       P                            0.98                            0.14                    0.85                       0.95                              0.20
+         formulaires_notariat       I                            0.99                            0.98                    0.95                       0.93                              0.13
+             lectaurep_bronod       R                            0.99                            0.05                    0.63                       0.89                              0.42
+        lectaurep_repertoires       P                            1.00                            1.00                    0.79                       0.95                              0.72
+                   ohg_girona       R                            0.99                            0.50                    0.96                       0.38                               NaN
+            testaments_poilus       M                            0.99                            0.03                    0.79                       0.74                               NaN
+        kalix_bouppteckningar   M>P>T                            0.99                            0.01                    0.78                       0.85                              0.52
+           se_bouppteckningar       M                            0.99                            0.46                    0.71                       0.93                              0.50
+             us_probate_forms       I                            0.99                            0.95                    0.91                        NaN                              0.71
+               almanach_royal       I                            0.99                            0.83                    0.93                       0.90                              0.38
+             annuaires_cinema       I                            0.98                            0.92                    0.70                       0.95                             -0.04
+      congressional_directory     I>N                            0.99                            0.91                    0.76                       0.91                              0.64
+                         ENPI       I                            0.99                            1.00                    0.94                       0.95                              0.45
+        leicester_directories       I                            0.99                            0.73                    0.96                       0.91                              0.13
+               nyc (Brooklyn)       I                            0.99                            0.61                    0.90                       0.90                              0.02
+              nyc (Manhattan)       I                            0.99                            0.74                    0.62                      -0.37                             -0.03
+                 soduco_paris       I                            1.00                            0.80                    0.92                       0.98                              0.04
+                         JSFS     I>N                            0.99                            0.98                    0.91                       0.79                              0.73
+                   PHIL_TRANS       I                            1.00                            1.00                    0.91                       0.85                              0.43
+D-FINE couvre au moins 70 % des lignes PERO dans 15 jeux : ['formulaires_1913_1919', 'impots_2042', 'newark_eagles_tax', 'formulaires_notariat', 'lectaurep_repertoires', 'us_probate_forms', 'almanach_royal', 'annuaires_cinema', 'congressional_directory', 'ENPI', 'leicester_directories', 'nyc (Manhattan)', 'soduco_paris', 'JSFS', 'PHIL_TRANS']
+
+=== 2. Médiane des documents par famille
+famille          fisc_roles  fisc_declarations  PV_actes  inventaires_apres_deces  annuaires_catalogues  articles_scientifiques
+cl_tab_aire            0.77               0.44      0.00                     0.11                  0.00                    0.00
+cl_log_cellules        5.59               3.76      0.00                     3.35                  0.00                    0.00
+cl_vides               0.52               0.36      0.00                     0.20                  0.02                    0.01
+cl_cases               0.00               0.00      0.00                     0.00                  0.00                    0.00
+cl_entropie            0.16               0.85      0.24                     0.34                  0.17                    0.22
+pl_log_lignes          4.60               4.81      3.35                     4.12                  4.11                    3.81
+pl_taquets_n           0.80               0.81      0.37                     0.56                  0.35                    0.31
+pl_rangs               0.89               0.85      0.51                     0.79                  0.28                    0.07
+pl_cv_larg             0.79               1.08      0.66                     0.66                  0.36                    0.34
+pl_couverture          0.16               0.31      0.34                     0.25                  0.48                    0.44
+cl_n_td              268.00              62.00      0.00                    40.50                  0.00                    0.00
+pl_n_lignes           99.00             125.50     28.00                    60.50                 60.00                   44.00
+Par famille et siècle :
+                                docs  cl_tab_aire  cl_n_td  cl_vides  pl_n_lignes  pl_taquets_n  pl_cv_larg
+famille                 siecle                                                                             
+PV_actes                1600       1         0.00      0.0       NaN        26.00          0.20        0.29
+                        1700      16         0.00      0.0      0.00        46.50          0.30        0.41
+                        1800       6         0.00      0.0      0.14        57.75          0.34        0.37
+                        1900     544         0.00      0.0      0.04        27.00          0.37        0.66
+annuaires_catalogues    1700      94         0.00      0.0      0.04        50.00          0.43        0.46
+                        1800     686         0.00      0.0      0.01        48.25          0.34        0.34
+                        1900     145         0.00      0.0      0.04       119.00          0.35        0.43
+                        2000      10         0.00      0.0      0.11        65.25          0.42        0.54
+articles_scientifiques  1600      73         0.00      0.0      0.06        42.00          0.31        0.31
+                        1700     357         0.00      0.0      0.04        43.00          0.30        0.30
+                        1800     138         0.02     10.0      0.00        51.00          0.43        0.50
+                        1900     327         0.00      0.0      0.00        48.00          0.33        0.46
+                        2000      42         0.00      0.0      0.00        46.00          0.43        0.59
+fisc_declarations       1900     769         0.52     49.5      0.43       147.00          0.87        1.14
+                        2000     681         0.41     63.5      0.27        88.50          0.67        0.97
+fisc_roles              1600      74         0.15    102.5      0.25        68.00          0.64        0.65
+                        1700     153         0.35    162.0      0.32        70.00          0.67        0.63
+                        1800     295         0.86    338.0      0.60        88.00          0.85        0.84
+                        1900     265         0.86    340.0      0.58       130.00          0.86        0.94
+inventaires_apres_deces 1600       2         0.00      0.0       NaN        27.75          0.38        0.48
+                        1700      25         0.00     17.0      0.10        72.00          0.59        0.65
+                        1800      50         0.16     56.5      0.20        61.75          0.53        0.67
+                        1900       8         0.18     13.0      0.23        47.00          0.39        0.65
+
+=== 3. D'où vient la variance de la mise en page ? (pages)
+                 entre jeux de données  entre documents d'un jeu  entre pages d'un document                  famille
+cl_tab_aire                      0.416                     0.311                      0.273               fisc_roles
+cl_log_cellules                  0.268                     0.311                      0.421               fisc_roles
+cl_entropie                      0.302                     0.212                      0.487               fisc_roles
+pl_log_lignes                    0.297                     0.364                      0.340               fisc_roles
+pl_taquets_n                     0.114                     0.496                      0.390               fisc_roles
+pl_rangs                         0.104                     0.386                      0.510               fisc_roles
+pl_cv_larg                       0.184                     0.474                      0.342               fisc_roles
+pl_couverture                    0.050                     0.630                      0.320               fisc_roles
+cl_tab_aire                      0.101                     0.269                      0.630        fisc_declarations
+cl_log_cellules                  0.046                     0.231                      0.724        fisc_declarations
+cl_entropie                      0.145                     0.230                      0.625        fisc_declarations
+pl_log_lignes                    0.322                     0.239                      0.438        fisc_declarations
+pl_taquets_n                     0.171                     0.220                      0.610        fisc_declarations
+pl_rangs                         0.200                     0.275                      0.525        fisc_declarations
+pl_cv_larg                       0.175                     0.274                      0.551        fisc_declarations
+pl_couverture                    0.466                     0.168                      0.366        fisc_declarations
+cl_tab_aire                      0.871                     0.009                      0.120                 PV_actes
+cl_log_cellules                  0.842                     0.027                      0.131                 PV_actes
+cl_entropie                      0.061                     0.182                      0.758                 PV_actes
+pl_log_lignes                    0.486                     0.269                      0.246                 PV_actes
+pl_taquets_n                     0.410                     0.245                      0.345                 PV_actes
+pl_rangs                         0.422                     0.246                      0.331                 PV_actes
+pl_cv_larg                       0.570                     0.148                      0.281                 PV_actes
+pl_couverture                    0.614                     0.174                      0.212                 PV_actes
+cl_tab_aire                      0.051                     0.372                      0.577  inventaires_apres_deces
+cl_log_cellules                  0.075                     0.396                      0.529  inventaires_apres_deces
+cl_entropie                      0.084                     0.195                      0.721  inventaires_apres_deces
+pl_log_lignes                    0.006                     0.225                      0.769  inventaires_apres_deces
+pl_taquets_n                     0.061                     0.251                      0.688  inventaires_apres_deces
+pl_rangs                         0.143                     0.293                      0.564  inventaires_apres_deces
+pl_cv_larg                       0.114                     0.258                      0.627  inventaires_apres_deces
+pl_couverture                    0.218                     0.366                      0.416  inventaires_apres_deces
+cl_tab_aire                      0.078                     0.482                      0.440     annuaires_catalogues
+cl_log_cellules                  0.107                     0.435                      0.458     annuaires_catalogues
+cl_entropie                      0.051                     0.366                      0.584     annuaires_catalogues
+pl_log_lignes                    0.452                     0.398                      0.150     annuaires_catalogues
+pl_taquets_n                     0.108                     0.326                      0.566     annuaires_catalogues
+pl_rangs                         0.383                     0.436                      0.181     annuaires_catalogues
+pl_cv_larg                       0.141                     0.480                      0.379     annuaires_catalogues
+pl_couverture                    0.387                     0.385                      0.228     annuaires_catalogues
+cl_tab_aire                      0.035                     0.355                      0.610   articles_scientifiques
+cl_log_cellules                  0.050                     0.400                      0.550   articles_scientifiques
+cl_entropie                      0.156                     0.336                      0.508   articles_scientifiques
+pl_log_lignes                    0.018                     0.280                      0.702   articles_scientifiques
+pl_taquets_n                     0.085                     0.293                      0.622   articles_scientifiques
+pl_rangs                         0.034                     0.358                      0.608   articles_scientifiques
+pl_cv_larg                       0.102                     0.316                      0.582   articles_scientifiques
+pl_couverture                    0.153                     0.363                      0.485   articles_scientifiques
+Diversité interne (dispersion du jeu ; part entre pages d'un même document) :
+                          jeu                 famille  n_docs  n_pages  dispersion  part_intra_doc
+                         ENPI    annuaires_catalogues     324     2987        0.24            0.32
+                         JSFS  articles_scientifiques     500     5259        0.71            0.64
+                   PHIL_TRANS  articles_scientifiques     437     2539        0.23            0.60
+               almanach_royal    annuaires_catalogues      58     2013        0.53            0.70
+             annuaires_cinema    annuaires_catalogues      34     1424        0.41            0.46
+          brookline_tax_lists              fisc_roles       9      120        0.91            0.80
+      congressional_directory    annuaires_catalogues      77     2693        0.63            0.56
+         formulaires_notariat                PV_actes       8      959        0.23            0.63
+                    huber_tax       fisc_declarations       6      173        1.03            0.86
+                  impots_2042       fisc_declarations     104      534        0.91            0.63
+                   indian_itr       fisc_declarations     200      400        0.25            0.96
+                     irs_1040       fisc_declarations     713     1477        0.66            0.52
+        kalix_bouppteckningar inventaires_apres_deces       8      103        0.59            0.81
+        lectaurep_repertoires                PV_actes       5      218        0.20            0.52
+        leicester_directories    annuaires_catalogues     146     2213        0.55            0.32
+massachusetts_valuation_lists              fisc_roles     132     1969        0.44            0.34
+            newark_eagles_tax       fisc_declarations      55      108        0.81            0.61
+                nist_sd2_1040       fisc_declarations     370     2305        0.47            0.87
+               nyc (Brooklyn)    annuaires_catalogues      43     1313        0.48            0.33
+              nyc (Manhattan)    annuaires_catalogues      35     1024        0.18            0.26
+                   ohg_girona                PV_actes      12      596        0.25            0.94
+     ontario_assessment_rolls              fisc_roles     178     2234        0.30            0.52
+           se_bouppteckningar inventaires_apres_deces      60      488        0.83            0.79
+            se_mantalslangder              fisc_roles     238     1103        0.73            0.53
+          se_taxeringslangder              fisc_roles      29      382        0.91            0.77
+                 soduco_paris    annuaires_catalogues     218     3309        0.32            0.16
+            testaments_poilus                PV_actes     541      894        0.35            0.42
+             us_probate_forms inventaires_apres_deces      17      244        0.63            0.38
+      wayland_valuation_lists              fisc_roles     200     2187        0.47            0.39
+   rho entre jeux, dispersion ponctuation vs dispersion mise en page : 0.59 ; part intra-document : 0.91 (29 jeux)
+
+=== 4. Tendances de la mise en page avec l'année (rho de Spearman, documents)
+indicateur                     cl_tab_aire  cl_log_cellules  cl_vides  cl_cases  cl_entropie  pl_log_lignes  pl_taquets_n  pl_rangs  pl_cv_larg  pl_couverture
+jeu                                                                                                                                                           
+massachusetts_valuation_lists        -0.32            -0.28     -0.38       NaN         0.07          -0.04         -0.41      0.02       -0.38           0.52
+ontario_assessment_rolls              0.58             0.04      0.20       NaN        -0.26           0.33          0.56      0.28        0.76          -0.51
+se_mantalslangder                     0.20             0.16      0.08       NaN        -0.02           0.08          0.14      0.11        0.00           0.29
+se_taxeringslangder                  -0.02            -0.19      0.82       NaN        -0.24          -0.16         -0.25     -0.33        0.57          -0.80
+wayland_valuation_lists              -0.19            -0.27     -0.55       NaN         0.17           0.45         -0.53      0.44       -0.04           0.50
+impots_2042                          -0.29            -0.17     -0.05     -0.05        -0.06          -0.34         -0.22     -0.19       -0.13          -0.34
+irs_1040                             -0.21            -0.04     -0.36      0.37        -0.07          -0.19         -0.05      0.12        0.25          -0.48
+testaments_poilus                     0.04            -0.01       NaN       NaN        -0.06           0.12          0.08      0.08        0.09          -0.06
+se_bouppteckningar                    0.30             0.38      0.37       NaN         0.22           0.19          0.12     -0.02        0.16          -0.47
+almanach_royal                        0.27             0.26     -0.06       NaN         0.11           0.09         -0.04      0.21        0.20           0.06
+annuaires_cinema                       NaN              NaN       NaN       NaN         0.12           0.74         -0.15      0.59        0.28           0.18
+congressional_directory              -0.07             0.10      0.11       NaN        -0.09          -0.08         -0.01      0.03        0.25          -0.46
+ENPI                                 -0.03            -0.04      0.25       NaN        -0.28           0.21         -0.11     -0.21        0.12           0.40
+leicester_directories                 0.03             0.03      0.27       NaN         0.03           0.58          0.04      0.57       -0.23           0.34
+nyc (Brooklyn)                         NaN              NaN       NaN       NaN         0.61           0.90          0.72      0.69        0.75          -0.32
+nyc (Manhattan)                        NaN              NaN       NaN       NaN         0.44           0.87         -0.10     -0.22        0.73           0.40
+soduco_paris                         -0.11            -0.11      0.34       NaN         0.21           0.64          0.22      0.47        0.17           0.16
+JSFS                                 -0.39            -0.41     -0.01       NaN         0.24          -0.31         -0.09     -0.02        0.00          -0.41
+PHIL_TRANS                            0.08             0.09     -0.05       NaN         0.02           0.56         -0.27     -0.34       -0.22           0.04
+
+=== 5. Déclarations fiscales : cellules, cellules vides, cases à cocher, blancs, par jeu et quart de siècle (médiane des pages)
+                               pages  cellules  vides  cases  blancs  conduite  lignes  chiffres
+jeu                   periode                                                                   
+formulaires_1913_1919 1900        25       0.0   0.08   0.00    3.95     18.95   101.0      0.09
+huber_tax             1925       144      16.0   0.44   0.33    2.14      2.80    38.0      0.08
+                      1975        42       0.0   0.35   0.71    0.15      2.45    82.5      0.08
+impots_2042           2000       483      32.0   0.14   3.08    0.07     19.14    99.0      0.06
+                      2025        90       8.0   0.10   2.86    0.02     20.79    93.0      0.06
+indian_itr            2000       248      65.0   0.26   0.00    0.00      5.65    63.0      0.19
+                      2025       152      65.0   0.26   0.00    0.00      5.71    65.5      0.18
+irs_1040              1900        23     177.0   0.54   0.00    9.61      9.96   192.0      0.06
+                      1925       114     118.0   0.57   0.72   10.74      8.73   157.0      0.04
+                      1950       246      12.5   0.67   2.34    3.38     15.66   120.0      0.04
+                      1975       399      64.0   0.45   3.17    1.21     13.25   125.0      0.08
+                      2000       663      54.0   0.40   4.91    1.32     11.69   112.0      0.08
+                      2025        33      64.0   0.26   5.85    1.52     15.06   123.0      0.09
+newark_eagles_tax     1925       108       4.0   0.37   0.17    0.94      1.20    47.0      0.04
+nist_sd2_1040         1975      2305      36.0   0.39   2.02    0.04      5.42   164.0      0.09
+
+=== 6. Ponctuation et mise en page par document, par siècle
+                famille  siecle  docs  jeux  ponct  tableau  cv_larg  taquets  rho_ponct_tableau  rho_ponct_cv_larg
+               PV_actes    1700    16     3   0.84     0.00     0.41     0.30              -0.42              -0.67
+               PV_actes    1900   544     2   0.23     0.00     0.66     0.37               0.08              -0.06
+   annuaires_catalogues    1700    94     4   0.94     0.00     0.46     0.43              -0.47              -0.30
+   annuaires_catalogues    1800   686     6   0.88     0.00     0.34     0.34              -0.17              -0.07
+   annuaires_catalogues    1900   145     6   0.88     0.00     0.43     0.35              -0.02              -0.38
+ articles_scientifiques    1600    73     1   0.94     0.00     0.31     0.31              -0.37              -0.33
+ articles_scientifiques    1700   357     1   0.95     0.00     0.30     0.30              -0.37              -0.29
+ articles_scientifiques    1800   138     2   0.82     0.02     0.50     0.43              -0.89              -0.87
+ articles_scientifiques    1900   327     1   0.79     0.00     0.46     0.33              -0.68              -0.73
+ articles_scientifiques    2000    42     1   0.81     0.00     0.59     0.43                NaN              -0.68
+      fisc_declarations    1900   769     5   0.46     0.52     1.14     0.87              -0.12              -0.56
+      fisc_declarations    2000   681     3   0.44     0.41     0.97     0.67              -0.06              -0.02
+             fisc_roles    1600    74     1   0.59     0.15     0.65     0.64               0.04              -0.13
+             fisc_roles    1700   153     3   0.56     0.35     0.63     0.67              -0.05               0.06
+             fisc_roles    1800   295     6   0.19     0.86     0.84     0.85              -0.37              -0.31
+             fisc_roles    1900   265     4   0.16     0.86     0.94     0.86              -0.41              -0.42
+inventaires_apres_deces    1700    25     1   0.58     0.00     0.65     0.59               0.43               0.04
+inventaires_apres_deces    1800    50     3   0.64     0.16     0.67     0.53              -0.08              -0.31

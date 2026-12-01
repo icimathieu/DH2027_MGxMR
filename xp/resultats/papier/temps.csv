@@ -1,0 +1,29 @@
+serie,mesure,debut,fin,documents,rho_annee,mediane_premier_quart,mediane_dernier_quart
+massachusetts_valuation_lists,l_seg_ponct_part,1800,1940,132,0.069,0.209,0.303
+massachusetts_valuation_lists,cl_tab_aire,1800,1940,132,-0.338,0.92,0.678
+wayland_valuation_lists,l_seg_ponct_part,1827,1977,200,0.238,0.196,0.283
+wayland_valuation_lists,cl_tab_aire,1827,1977,200,-0.2,0.928,0.772
+impots_2042,l_seg_ponct_part,2011,2026,104,-0.123,0.297,0.28
+impots_2042,cl_tab_aire,2011,2026,104,-0.262,0.205,0.172
+irs_1040,l_seg_ponct_part,1918,2026,706,-0.376,0.697,0.569
+irs_1040,cl_tab_aire,1918,2026,706,-0.209,0.526,0.409
+formulaires_notariat,l_seg_ponct_part,1618,1896,8,-0.167,0.813,0.817
+formulaires_notariat,cl_tab_aire,1618,1896,8,,0.0,0.0
+almanach_royal,l_seg_ponct_part,1730,1790,58,-0.142,0.939,0.933
+almanach_royal,cl_tab_aire,1730,1790,58,0.291,0.0,0.0
+annuaires_cinema,l_seg_ponct_part,1917,1957,34,-0.31,0.938,0.864
+annuaires_cinema,cl_tab_aire,1917,1957,34,,0.0,0.0
+congressional_directory,l_seg_ponct_part,1869,2019,77,-0.53,0.962,0.867
+congressional_directory,cl_tab_aire,1869,2019,77,-0.053,0.0,0.0
+ENPI,l_seg_ponct_part,1797,1849,324,0.207,0.833,0.849
+ENPI,cl_tab_aire,1797,1849,324,-0.028,0.0,0.0
+leicester_directories,l_seg_ponct_part,1780,1910,146,-0.048,0.904,0.898
+leicester_directories,cl_tab_aire,1780,1910,146,0.026,0.0,0.0
+nyc_directories (Brooklyn),l_seg_ponct_part,1825,1910,43,-0.489,0.915,0.745
+nyc_directories (Brooklyn),cl_tab_aire,1825,1910,43,,0.0,0.0
+nyc_directories (Manhattan),l_seg_ponct_part,1847,1920,35,-0.783,0.935,0.266
+nyc_directories (Manhattan),cl_tab_aire,1847,1920,35,,0.0,0.0
+soduco_paris,l_seg_ponct_part,1790,1910,218,-0.351,0.976,0.937
+soduco_paris,cl_tab_aire,1790,1910,218,-0.111,0.0,0.0
+JSFS,l_seg_ponct_part,1860,2020,500,-0.066,0.815,0.796
+JSFS,cl_tab_aire,1860,2020,500,-0.391,0.047,0.0

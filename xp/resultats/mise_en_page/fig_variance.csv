@@ -1,0 +1,25 @@
+famille,indicateur,entre jeux de données,entre documents d'un jeu,entre pages d'un document
+fisc_roles,segments ponctués,0.398,0.413,0.189
+fisc_roles,densité de virgules,0.248,0.567,0.184
+fisc_roles,lignes par page,0.149,0.414,0.437
+fisc_roles,irrégularité des largeurs,0.267,0.406,0.327
+fisc_declarations,segments ponctués,0.204,0.232,0.564
+fisc_declarations,densité de virgules,0.378,0.151,0.471
+fisc_declarations,lignes par page,0.305,0.246,0.449
+fisc_declarations,irrégularité des largeurs,0.176,0.277,0.547
+PV_actes,segments ponctués,0.716,0.115,0.169
+PV_actes,densité de virgules,0.404,0.242,0.354
+PV_actes,lignes par page,0.462,0.271,0.267
+PV_actes,irrégularité des largeurs,0.57,0.148,0.281
+inventaires_apres_deces,segments ponctués,0.168,0.41,0.422
+inventaires_apres_deces,densité de virgules,0.307,0.315,0.378
+inventaires_apres_deces,lignes par page,0.001,0.238,0.761
+inventaires_apres_deces,irrégularité des largeurs,0.116,0.248,0.636
+annuaires_catalogues,segments ponctués,0.066,0.536,0.397
+annuaires_catalogues,densité de virgules,0.374,0.406,0.22
+annuaires_catalogues,lignes par page,0.427,0.366,0.206
+annuaires_catalogues,irrégularité des largeurs,0.141,0.48,0.379
+articles_scientifiques,segments ponctués,0.098,0.367,0.535
+articles_scientifiques,densité de virgules,0.243,0.258,0.499
+articles_scientifiques,lignes par page,0.021,0.317,0.662
+articles_scientifiques,irrégularité des largeurs,0.103,0.316,0.581

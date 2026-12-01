@@ -1,0 +1,9 @@
+dataset,paire,iou,couv_a,couv_b
+lectaurep_bronod,gt>chandra,0.47,0.71,0.6
+lectaurep_bronod,gt>dfine,0.01,0.01,0.11
+lectaurep_bronod,gt>kraken,0.35,0.47,0.58
+lectaurep_bronod,gt>pero,0.24,0.3,0.58
+lectaurep_repertoires,gt>chandra,0.6,0.98,0.62
+lectaurep_repertoires,gt>dfine,0.58,0.99,0.59
+lectaurep_repertoires,gt>kraken,0.81,0.83,0.96
+lectaurep_repertoires,gt>pero,0.68,0.69,0.98

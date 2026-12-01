@@ -1,0 +1,191 @@
+jeu,indicateur,rho,n_docs,debut,fin
+massachusetts_valuation_lists,cl_tab_aire,-0.32,132,1800,1940
+massachusetts_valuation_lists,cl_log_cellules,-0.28,132,1800,1940
+massachusetts_valuation_lists,cl_vides,-0.38,132,1800,1940
+massachusetts_valuation_lists,cl_cases,,132,1800,1940
+massachusetts_valuation_lists,cl_entropie,0.07,132,1800,1940
+massachusetts_valuation_lists,pl_log_lignes,-0.04,132,1800,1940
+massachusetts_valuation_lists,pl_taquets_n,-0.41,132,1800,1940
+massachusetts_valuation_lists,pl_rangs,0.02,132,1800,1940
+massachusetts_valuation_lists,pl_cv_larg,-0.38,132,1800,1940
+massachusetts_valuation_lists,pl_couverture,0.52,132,1800,1940
+ontario_assessment_rolls,cl_tab_aire,0.58,178,1845,1945
+ontario_assessment_rolls,cl_log_cellules,0.04,178,1845,1945
+ontario_assessment_rolls,cl_vides,0.2,178,1845,1945
+ontario_assessment_rolls,cl_cases,,178,1845,1945
+ontario_assessment_rolls,cl_entropie,-0.26,178,1845,1945
+ontario_assessment_rolls,pl_log_lignes,0.33,178,1845,1945
+ontario_assessment_rolls,pl_taquets_n,0.56,178,1845,1945
+ontario_assessment_rolls,pl_rangs,0.28,178,1845,1945
+ontario_assessment_rolls,pl_cv_larg,0.76,178,1845,1945
+ontario_assessment_rolls,pl_couverture,-0.51,178,1845,1945
+se_mantalslangder,cl_tab_aire,0.2,239,1645,1815
+se_mantalslangder,cl_log_cellules,0.16,239,1645,1815
+se_mantalslangder,cl_vides,0.08,239,1645,1815
+se_mantalslangder,cl_cases,,239,1645,1815
+se_mantalslangder,cl_entropie,-0.02,239,1645,1815
+se_mantalslangder,pl_log_lignes,0.08,239,1645,1815
+se_mantalslangder,pl_taquets_n,0.14,239,1645,1815
+se_mantalslangder,pl_rangs,0.11,239,1645,1815
+se_mantalslangder,pl_cv_larg,0.0,239,1645,1815
+se_mantalslangder,pl_couverture,0.29,239,1645,1815
+se_taxeringslangder,cl_tab_aire,-0.02,29,1760,1910
+se_taxeringslangder,cl_log_cellules,-0.19,29,1760,1910
+se_taxeringslangder,cl_vides,0.82,29,1760,1910
+se_taxeringslangder,cl_cases,,29,1760,1910
+se_taxeringslangder,cl_entropie,-0.24,29,1760,1910
+se_taxeringslangder,pl_log_lignes,-0.16,29,1760,1910
+se_taxeringslangder,pl_taquets_n,-0.25,29,1760,1910
+se_taxeringslangder,pl_rangs,-0.33,29,1760,1910
+se_taxeringslangder,pl_cv_larg,0.57,29,1760,1910
+se_taxeringslangder,pl_couverture,-0.8,29,1760,1910
+wayland_valuation_lists,cl_tab_aire,-0.19,200,1827,1977
+wayland_valuation_lists,cl_log_cellules,-0.27,200,1827,1977
+wayland_valuation_lists,cl_vides,-0.55,200,1827,1977
+wayland_valuation_lists,cl_cases,,200,1827,1977
+wayland_valuation_lists,cl_entropie,0.17,200,1827,1977
+wayland_valuation_lists,pl_log_lignes,0.45,200,1827,1977
+wayland_valuation_lists,pl_taquets_n,-0.53,200,1827,1977
+wayland_valuation_lists,pl_rangs,0.44,200,1827,1977
+wayland_valuation_lists,pl_cv_larg,-0.04,200,1827,1977
+wayland_valuation_lists,pl_couverture,0.5,200,1827,1977
+impots_2042,cl_tab_aire,-0.29,104,2011,2026
+impots_2042,cl_log_cellules,-0.17,104,2011,2026
+impots_2042,cl_vides,-0.05,104,2011,2026
+impots_2042,cl_cases,-0.05,104,2011,2026
+impots_2042,cl_entropie,-0.06,104,2011,2026
+impots_2042,pl_log_lignes,-0.34,104,2011,2026
+impots_2042,pl_taquets_n,-0.22,104,2011,2026
+impots_2042,pl_rangs,-0.19,104,2011,2026
+impots_2042,pl_cv_larg,-0.13,104,2011,2026
+impots_2042,pl_couverture,-0.34,104,2011,2026
+irs_1040,cl_tab_aire,-0.21,713,1918,2026
+irs_1040,cl_log_cellules,-0.04,713,1918,2026
+irs_1040,cl_vides,-0.36,713,1918,2026
+irs_1040,cl_cases,0.37,713,1918,2026
+irs_1040,cl_entropie,-0.07,713,1918,2026
+irs_1040,pl_log_lignes,-0.19,713,1918,2026
+irs_1040,pl_taquets_n,-0.05,713,1918,2026
+irs_1040,pl_rangs,0.12,713,1918,2026
+irs_1040,pl_cv_larg,0.25,713,1918,2026
+irs_1040,pl_couverture,-0.48,713,1918,2026
+testaments_poilus,cl_tab_aire,0.04,541,1909,1919
+testaments_poilus,cl_log_cellules,-0.01,541,1909,1919
+testaments_poilus,cl_vides,,541,1909,1919
+testaments_poilus,cl_cases,,541,1909,1919
+testaments_poilus,cl_entropie,-0.06,541,1909,1919
+testaments_poilus,pl_log_lignes,0.12,541,1909,1919
+testaments_poilus,pl_taquets_n,0.08,541,1909,1919
+testaments_poilus,pl_rangs,0.08,541,1909,1919
+testaments_poilus,pl_cv_larg,0.09,541,1909,1919
+testaments_poilus,pl_couverture,-0.06,541,1909,1919
+se_bouppteckningar,cl_tab_aire,0.3,60,1680,1880
+se_bouppteckningar,cl_log_cellules,0.38,60,1680,1880
+se_bouppteckningar,cl_vides,0.37,60,1680,1880
+se_bouppteckningar,cl_cases,,60,1680,1880
+se_bouppteckningar,cl_entropie,0.22,60,1680,1880
+se_bouppteckningar,pl_log_lignes,0.19,60,1680,1880
+se_bouppteckningar,pl_taquets_n,0.12,60,1680,1880
+se_bouppteckningar,pl_rangs,-0.02,60,1680,1880
+se_bouppteckningar,pl_cv_larg,0.16,60,1680,1880
+se_bouppteckningar,pl_couverture,-0.47,60,1680,1880
+almanach_royal,cl_tab_aire,0.27,58,1730,1790
+almanach_royal,cl_log_cellules,0.26,58,1730,1790
+almanach_royal,cl_vides,-0.06,58,1730,1790
+almanach_royal,cl_cases,,58,1730,1790
+almanach_royal,cl_entropie,0.11,58,1730,1790
+almanach_royal,pl_log_lignes,0.09,58,1730,1790
+almanach_royal,pl_taquets_n,-0.04,58,1730,1790
+almanach_royal,pl_rangs,0.21,58,1730,1790
+almanach_royal,pl_cv_larg,0.2,58,1730,1790
+almanach_royal,pl_couverture,0.06,58,1730,1790
+annuaires_cinema,cl_tab_aire,,34,1917,1957
+annuaires_cinema,cl_log_cellules,,34,1917,1957
+annuaires_cinema,cl_vides,,34,1917,1957
+annuaires_cinema,cl_cases,,34,1917,1957
+annuaires_cinema,cl_entropie,0.12,34,1917,1957
+annuaires_cinema,pl_log_lignes,0.74,34,1917,1957
+annuaires_cinema,pl_taquets_n,-0.15,34,1917,1957
+annuaires_cinema,pl_rangs,0.59,34,1917,1957
+annuaires_cinema,pl_cv_larg,0.28,34,1917,1957
+annuaires_cinema,pl_couverture,0.18,34,1917,1957
+congressional_directory,cl_tab_aire,-0.07,77,1869,2019
+congressional_directory,cl_log_cellules,0.1,77,1869,2019
+congressional_directory,cl_vides,0.11,77,1869,2019
+congressional_directory,cl_cases,,77,1869,2019
+congressional_directory,cl_entropie,-0.09,77,1869,2019
+congressional_directory,pl_log_lignes,-0.08,77,1869,2019
+congressional_directory,pl_taquets_n,-0.01,77,1869,2019
+congressional_directory,pl_rangs,0.03,77,1869,2019
+congressional_directory,pl_cv_larg,0.25,77,1869,2019
+congressional_directory,pl_couverture,-0.46,77,1869,2019
+ENPI,cl_tab_aire,-0.03,324,1797,1849
+ENPI,cl_log_cellules,-0.04,324,1797,1849
+ENPI,cl_vides,0.25,324,1797,1849
+ENPI,cl_cases,,324,1797,1849
+ENPI,cl_entropie,-0.28,324,1797,1849
+ENPI,pl_log_lignes,0.21,324,1797,1849
+ENPI,pl_taquets_n,-0.11,324,1797,1849
+ENPI,pl_rangs,-0.21,324,1797,1849
+ENPI,pl_cv_larg,0.12,324,1797,1849
+ENPI,pl_couverture,0.4,324,1797,1849
+leicester_directories,cl_tab_aire,0.03,146,1780,1910
+leicester_directories,cl_log_cellules,0.03,146,1780,1910
+leicester_directories,cl_vides,0.27,146,1780,1910
+leicester_directories,cl_cases,,146,1780,1910
+leicester_directories,cl_entropie,0.03,146,1780,1910
+leicester_directories,pl_log_lignes,0.58,146,1780,1910
+leicester_directories,pl_taquets_n,0.04,146,1780,1910
+leicester_directories,pl_rangs,0.57,146,1780,1910
+leicester_directories,pl_cv_larg,-0.23,146,1780,1910
+leicester_directories,pl_couverture,0.34,146,1780,1910
+nyc (Brooklyn),cl_tab_aire,,43,1825,1910
+nyc (Brooklyn),cl_log_cellules,,43,1825,1910
+nyc (Brooklyn),cl_vides,,43,1825,1910
+nyc (Brooklyn),cl_cases,,43,1825,1910
+nyc (Brooklyn),cl_entropie,0.61,43,1825,1910
+nyc (Brooklyn),pl_log_lignes,0.9,43,1825,1910
+nyc (Brooklyn),pl_taquets_n,0.72,43,1825,1910
+nyc (Brooklyn),pl_rangs,0.69,43,1825,1910
+nyc (Brooklyn),pl_cv_larg,0.75,43,1825,1910
+nyc (Brooklyn),pl_couverture,-0.32,43,1825,1910
+nyc (Manhattan),cl_tab_aire,,35,1847,1920
+nyc (Manhattan),cl_log_cellules,,35,1847,1920
+nyc (Manhattan),cl_vides,,35,1847,1920
+nyc (Manhattan),cl_cases,,35,1847,1920
+nyc (Manhattan),cl_entropie,0.44,35,1847,1920
+nyc (Manhattan),pl_log_lignes,0.87,35,1847,1920
+nyc (Manhattan),pl_taquets_n,-0.1,35,1847,1920
+nyc (Manhattan),pl_rangs,-0.22,35,1847,1920
+nyc (Manhattan),pl_cv_larg,0.73,35,1847,1920
+nyc (Manhattan),pl_couverture,0.4,35,1847,1920
+soduco_paris,cl_tab_aire,-0.11,218,1790,1910
+soduco_paris,cl_log_cellules,-0.11,218,1790,1910
+soduco_paris,cl_vides,0.34,218,1790,1910
+soduco_paris,cl_cases,,218,1790,1910
+soduco_paris,cl_entropie,0.21,218,1790,1910
+soduco_paris,pl_log_lignes,0.64,218,1790,1910
+soduco_paris,pl_taquets_n,0.22,218,1790,1910
+soduco_paris,pl_rangs,0.47,218,1790,1910
+soduco_paris,pl_cv_larg,0.17,218,1790,1910
+soduco_paris,pl_couverture,0.16,218,1790,1910
+JSFS,cl_tab_aire,-0.39,500,1860,2020
+JSFS,cl_log_cellules,-0.41,500,1860,2020
+JSFS,cl_vides,-0.01,500,1860,2020
+JSFS,cl_cases,,500,1860,2020
+JSFS,cl_entropie,0.24,500,1860,2020
+JSFS,pl_log_lignes,-0.31,500,1860,2020
+JSFS,pl_taquets_n,-0.09,500,1860,2020
+JSFS,pl_rangs,-0.02,500,1860,2020
+JSFS,pl_cv_larg,0.0,500,1860,2020
+JSFS,pl_couverture,-0.41,500,1860,2020
+PHIL_TRANS,cl_tab_aire,0.08,437,1660,1800
+PHIL_TRANS,cl_log_cellules,0.09,437,1660,1800
+PHIL_TRANS,cl_vides,-0.05,437,1660,1800
+PHIL_TRANS,cl_cases,,437,1660,1800
+PHIL_TRANS,cl_entropie,0.02,437,1660,1800
+PHIL_TRANS,pl_log_lignes,0.56,437,1660,1800
+PHIL_TRANS,pl_taquets_n,-0.27,437,1660,1800
+PHIL_TRANS,pl_rangs,-0.34,437,1660,1800
+PHIL_TRANS,pl_cv_larg,-0.22,437,1660,1800
+PHIL_TRANS,pl_couverture,0.04,437,1660,1800

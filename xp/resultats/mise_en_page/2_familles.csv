@@ -1,0 +1,7 @@
+famille,cl_tab_aire,cl_log_cellules,cl_vides,cl_cases,cl_entropie,pl_log_lignes,pl_taquets_n,pl_rangs,pl_cv_larg,pl_couverture,cl_n_td,pl_n_lignes
+fisc_roles,0.77,5.59,0.52,0.0,0.16,4.6,0.8,0.89,0.79,0.16,268.0,99.0
+fisc_declarations,0.44,3.76,0.36,0.0,0.85,4.81,0.81,0.85,1.08,0.31,62.0,125.5
+PV_actes,0.0,0.0,0.0,0.0,0.24,3.35,0.37,0.51,0.66,0.34,0.0,28.0
+inventaires_apres_deces,0.11,3.35,0.2,0.0,0.34,4.12,0.56,0.79,0.66,0.25,40.5,60.5
+annuaires_catalogues,0.0,0.0,0.02,0.0,0.17,4.11,0.35,0.28,0.36,0.48,0.0,60.0
+articles_scientifiques,0.0,0.0,0.01,0.0,0.22,3.81,0.31,0.07,0.34,0.44,0.0,44.0

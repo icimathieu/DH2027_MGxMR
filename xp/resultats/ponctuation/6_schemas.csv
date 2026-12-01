@@ -1,0 +1,88 @@
+jeu,periode,schema,part,pages
+ENPI,1750,.. 45% | . 18% | ∅ 12%,0.357,156
+ENPI,1800,". 33% | ∅ 11% | ,. 5%",0.273,2827
+JSFS,1850,"∅ 49% | . 14% | ,. 2%",0.4,970
+JSFS,1900,"∅ 48% | . 10% | ,. 3%",0.286,1420
+JSFS,1950,∅ 41% | . 12% | : 3%,0.222,1994
+JSFS,2000,". 22% | ∅ 18% | ,.,,.,,. 3%",0.2,850
+PHIL_TRANS,1650,"∅ 8% | ,,. 4% | . 3%",0.2,405
+PHIL_TRANS,1700,"∅ 5% | ,. 3% | ,,,. 2%",0.2,846
+PHIL_TRANS,1750,"∅ 10% | ,. 3% | . 3%",0.25,1237
+PHIL_TRANS,1800,"∅ 22% | ,,,.,,., 7% | ,,:,,.,, 4%",0.333,45
+almanach_royal,1700,". 28% | ,. 23% | ,,. 16%",0.314,523
+almanach_royal,1750,". 27% | ,. 21% | ∅ 12%",0.352,1492
+annuaires_cinema,1900,"∅ 26% | ()--,.,. 9% | (),,.(); 7%",0.246,1125
+annuaires_cinema,1950,"∅ 37% | (),,.(); 28% | .. 9%",0.327,295
+brookline_tax_lists,1700,∅ 57% | . 14% | - 14%,0.75,7
+brookline_tax_lists,1750,∅ 78% | .... 10% | --- 2%,0.833,87
+brookline_tax_lists,1800,∅ 100%,0.558,4
+brookline_tax_lists,1850,",----- 50% | ∅ 25% | . 25%",0.4,4
+congressional_directory,1850,". 66% | .,. 7% | .-,,,,,, 4%",0.353,585
+congressional_directory,1900,". 29% | ∅ 26% | .-.,. 9%",0.339,843
+congressional_directory,1950,"∅ 25% | . 8% | .-.,,,.. 5%",0.311,833
+congressional_directory,2000,"∅ 22% | .-. 22% | , 12%",0.27,327
+formulaires_1913_1919,1900,"∅ 83% | .-,. 6% | . 6%",0.5205,18
+formulaires_notariat,1600,", 35% | ∅ 19% | ,,,,,,,, 8%",0.375,120
+formulaires_notariat,1700,". 30% | ,. 14% | ,,. 10%",0.222,120
+formulaires_notariat,1750,". 25% | ,. 8% | ,,,,,,,, 8%",0.25,240
+formulaires_notariat,1800,". 32% | ,. 11% | ,,,,,,,, 8%",0.182,120
+formulaires_notariat,1850,. 35% | ∅ 8% | .. 5%,0.2,359
+huber_tax,1900,∅ 88% | . 4% | .. 1%,0.661,138
+huber_tax,1950,∅ 100%,0.531,40
+impots_2042,2000,∅ 94% | - 2% | . 2%,0.737,531
+indian_itr,2000,∅ 100%,0.752,400
+irs_1040,1900,∅ 75% | . 16% | .. 3%,0.3515,136
+irs_1040,1950,∅ 86% | . 3% | () 2%,0.411,645
+irs_1040,2000,∅ 91% | () 5% | . 3%,0.513,696
+kalix_bouppteckningar,1800,∅ 57% | .. 29% | . 14%,0.297,7
+kalix_bouppteckningar,1850,"∅ 94% | , 4% | . 1%",0.635,71
+kalix_bouppteckningar,1900,∅ 83% | :- 13% | . 4%,0.605,23
+lectaurep_bronod,1700,∅ 83% | . 11% | .. 5%,0.659,98
+lectaurep_repertoires,1800,∅ 93% | . 7%,0.4315,30
+lectaurep_repertoires,1850,∅ 100%,0.552,100
+lectaurep_repertoires,1900,∅ 100%,0.7505,88
+leicester_directories,1750,",, 35% | , 18% | ∅ 13%",0.486,209
+leicester_directories,1800,", 25% | ,, 13% | ,,, 13%",0.356,853
+leicester_directories,1850,", 32% | ,, 18% | ∅ 10%",0.339,898
+leicester_directories,1900,"∅ 23% | ,, 20% | , 19%",0.257,252
+massachusetts_valuation_lists,1800,"∅ 95% | -. 2% | , 2%",0.722,41
+massachusetts_valuation_lists,1850,"∅ 90% | , 8% | . 1%",0.847,941
+massachusetts_valuation_lists,1900,"∅ 96% | , 3% | . 0%",0.707,989
+newark_eagles_tax,1900,"∅ 75% | ..-,,,() 17% | (). 5%",0.4,106
+nist_sd2_1040,1950,∅ 84% | () 13% | (). 1%,0.517,2305
+nyc (Brooklyn),1800,", 59% | ∅ 21% | ,, 17%",0.735,556
+nyc (Brooklyn),1850,",, 53% | , 12% | . 8%",0.261,601
+nyc (Brooklyn),1900,"∅ 77% | ,, 15% | ., 6%",0.888,155
+nyc (Manhattan),1800,",, 100%",0.273,40
+nyc (Manhattan),1850,",,. 38% | ,, 33% | -,,. 14%",0.222,687
+nyc (Manhattan),1900,- 57% | ∅ 32% | . 7%,0.774,297
+ohg_girona,1750,"∅ 62% | , 17% | . 15%",0.333,596
+ontario_assessment_rolls,1800,∅ 100%,0.89,17
+ontario_assessment_rolls,1850,∅ 100% | . 0% | - 0%,0.815,1096
+ontario_assessment_rolls,1900,"∅ 100% | ,. 0% | . 0%",0.852,1114
+se_bouppteckningar,1650,"∅ 72% | , 17% | . 11%",0.435,18
+se_bouppteckningar,1700,∅ 67% | . 11% | :: 9%,0.333,57
+se_bouppteckningar,1750,∅ 75% | . 11% | : 6%,0.415,178
+se_bouppteckningar,1800,∅ 62% | . 29% | .. 8%,0.3055,52
+se_bouppteckningar,1850,∅ 81% | . 10% | .. 5%,0.387,246
+se_mantalslangder,1600,∅ 86% | . 8% | .. 3%,0.535,77
+se_mantalslangder,1650,∅ 83% | . 10% | .. 3%,0.426,1111
+se_mantalslangder,1700,∅ 86% | . 9% | ... 2%,0.488,982
+se_mantalslangder,1750,∅ 88% | . 6% | .. 2%,0.425,1155
+se_mantalslangder,1800,∅ 89% | . 8% | ... 2%,0.424,473
+se_taxeringslangder,1750,∅ 64% | . 20% | .. 8%,0.4,251
+se_taxeringslangder,1800,∅ 75% | . 18% | .. 6%,0.5,71
+se_taxeringslangder,1850,∅ 91% | . 8% | ..... 0%,0.615,217
+se_taxeringslangder,1900,∅ 98% | - 2%,0.659,127
+soduco_paris,1750,",.,.-. 30% | ,. 16% | ,,.,-. 11%",0.344,140
+soduco_paris,1800,",,,. 31% | ,.,. 22% | ,,. 13%",0.347,1398
+soduco_paris,1850,",,. 30% | ,,,. 25% | ,. 23%",0.377,1437
+soduco_paris,1900,",. 25% | ,.,. 17% | ∅ 17%",0.231,333
+testaments_poilus,1900,"∅ 95% | . 2% | , 1%",0.636,892
+us_probate_forms,1800,".(..,.,. 41% | .... 17% | , 7%",0.25,29
+us_probate_forms,1850,"∅ 36% | . 16% | ,. 3%",0.314,134
+us_probate_forms,1900,". 27% | ∅ 23% | , 5%",0.459,75
+wayland_valuation_lists,1800,∅ 98% | - 2%,0.926,53
+wayland_valuation_lists,1850,∅ 99% | . 1%,0.851,866
+wayland_valuation_lists,1900,"∅ 85% | - 11% | ,.- 3%",0.807,1036
+wayland_valuation_lists,1950,"∅ 98% | , 1% | :.,,,,.: 0%",0.7775000000000001,222
